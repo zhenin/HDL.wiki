@@ -1,0 +1,1 @@
+Example: Array reference panel
