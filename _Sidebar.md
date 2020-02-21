@@ -1,9 +1,11 @@
-[LD matrices](LD-matrices) 
+#### [Home](Home) 
 
-[Example: HDL with array reference panel](Example-of-HDL-with-array-reference-panel)
+#### [LD matrices](LD-matrices) 
 
-[Example: HDL with imputed reference panel](Example-of-HDL-with-imputed-reference-panel)
+#### [Example: HDL with array reference panel](Example-of-HDL-with-array-reference-panel)
 
-[Example: Getting HDL results from raw GWAS summary statistics](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics)	
+#### [Example: HDL with imputed reference panel](Example-of-HDL-with-imputed-reference-panel)
+
+#### [Example: Getting HDL results from raw GWAS summary statistics](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics)	
 
  
