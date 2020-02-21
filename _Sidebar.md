@@ -1,6 +1,6 @@
 #### [Home](Home) 
 
-#### [LD matrices](LD-matrices) 
+#### [Reference panels](Reference-panels) 
 
 #### [Example: HDL with array reference panel](Example-of-HDL-with-array-reference-panel)
 
