@@ -24,11 +24,11 @@ If you prefer to download single files instead of the whole compressed file, you
 
 ## 307,519 QCed UK Biobank Axiom Array SNPs
 
-The size is about 7.5 GB after unzipping. You can download it [here](https://www.dropbox.com/s/t74qqnhlprd1uex/UKB_array_eigen90_reference.zip?dl=0) or use `wget` by
+The size is about 7.5 GB after extraction. You can download it [here](https://www.dropbox.com/s/t74qqnhlprd1uex/UKB_array_eigen90_reference.zip?dl=0) or use `wget` by
 ```
 wget.exe -c -t 1 \
 https://www.dropbox.com/sh/denm6ka7b4wnooj/AACkRtb_2KjER3Q4qFBpEGSQa?dl=0 \
 --no-check-certificate -O /Your/path/UKB_array_SVD_eigen90_extraction.tar.gz
 ```
-The MD5 hash should be ``. After successfully downloading and extraction, you may remove the compressed file.
+The MD5 hash should be `50722990fad9f84dff9ab66e65b58dd8`. After successfully downloading and extraction, you may remove the compressed file.
 
