@@ -1,0 +1,1 @@
+More examples for imputed reference panel can be found [here](https://www.dropbox.com/sh/tdue80pjng9c45a/AACK4vyWgHLKPNL1JB6hWOD9a?dl=0).
