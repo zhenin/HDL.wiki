@@ -16,7 +16,7 @@ You can simply run `HDL.run.R` like below to use `HDL` tool:
 Rscript HDL.run.R \
 gwas1.df=gwas1.array.example.rds \
 gwas2.df=gwas2.array.example.rds \
-LD.path=/Your_path/UKB_array_SVD_eigen90_extraction \
+LD.path=/Your/path/UKB_array_SVD_eigen90_extraction \
 output.file=test.Rout
 ```
 
@@ -38,7 +38,7 @@ There are several arguments you should pass to `HDL`. **Please note that when yo
 ``` r
 data(gwas1.example)
 data(gwas2.example)
-LD.path <- "/Users/zhengning/Work/HDL/package/UKB_array_SVD_eigen90_extraction"
+LD.path <- "/Your/path/UKB_array_SVD_eigen90_extraction"
 res.HDL <- HDL.rg(gwas1.example, gwas2.example, LD.path)
 res.HDL
 ```
@@ -52,16 +52,29 @@ A list is returned with
 Reading HDL results
 -------------------
 
+The first section provides some basic information of `HDL`:
+``` 
+HDL: High-definition likelihood inference of genetic correlations
+(HDL)
+Version 1.1 (2020-02-17) installed
+Author: Zheng Ning, Xia Shen
+Maintainer: Zheng Ning <zheng.ning@ki.se>
 
-The first section gives the proportion of overlap SNPs between GWAS summary statistics and reference panel. A low SNP overlap may lead to poor estimation.
+Tutorial: https://github.com/zhenin/HDL
+
+Use citation("HDL") to know how to cite this work.
+```
+
+In the next section, the proportions of overlap SNPs between GWAS summary statistics and reference panel are reported. Because a low SNP overlap leads to poor estimation, `HDL` will stop with a warning if the overlap rate is lower than 99% (i.e. more than 3,075 SNPs missing for array reference panel and 10,299 SNPs missing for imputed reference panel).  
+
 
 ``` r
-Analysis starts 
+Analysis starts at Sat Feb 22 10:52:19 2020 
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 1.  
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 2.  
 ```
 
-The following section shows whether the estimated genetic correlation (`rg`) is within (-1,1). If not, we switch to an algorithm that guarantees a constrained estimate.
+The following section shows whether the estimated genetic correlation (`rg`) is within (-1,1). If not, we switch to an algorithm that guarantees a constrained estimate. In `R` version and command line version without `output.file` specified, progression level will be printed as `Progress...xx%`.
 
 ``` r
 Integrating piecewise results 
@@ -72,5 +85,5 @@ The last section gives the genetic correlation, its standard error, and P-value 
 
 ``` r
 Genetic Correlation:  -0.2354 (0.0444)
-P:  1.146e-07
+P:  1.15e-07
 ```
