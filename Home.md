@@ -1,6 +1,6 @@
 Welcome to the `HDL` wiki! 
 
-If this is your first time to use `HDL`, you may start with the [instruction](Reference-panels) on how to download the reference panel, i.e. the pre-computed eigenvalues and eigenvectors of LD matrices.
+If this is your first time to use `HDL`, you may start with the [instruction](Reference-panels) on how to download the reference panel, i.e. the pre-computed eigenvalues and eigenvectors of LD matrices. While waiting, you may take this time to get familiar with the syntax and results of `HDL` by reading [this page](Syntax-and-results-of-HDL). 
 
 Once you have the proper reference panel, you can continue to the real examples we have prepared for [array](Example-of-HDL-with-array-reference-panel) and [imputed](Example-of-HDL-with-imputed-reference-panel) panel. 
 
