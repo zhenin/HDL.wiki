@@ -38,6 +38,7 @@ res.HDL
 HDL results
 ----------------------------------------
 
+For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on the wiki.
 ```
 HDL: High-definition likelihood inference of genetic correlations
 (HDL)
@@ -63,4 +64,3 @@ P:  1.15e-07
 Analysis finished at Sat Feb 22 10:56:27 2020 
 The results were saved to /Path/to/reference/test.Rout
 ```
-For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on the wiki.
