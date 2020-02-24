@@ -1,0 +1,68 @@
+In this example, we will illustrate the use of HDL with an [imputed reference panel](Reference-panels#1029876-qced-uk-biobank-imputed-hapmap3-snps). The example files `gwas1.imputed.example` and `gwas1.array.example` can be downloaded [here](https://www.dropbox.com/sh/tdue80pjng9c45a/AACK4vyWgHLKPNL1JB6hWOD9a?dl=0). You can choose either `.rds` or `.txt` files.
+
+Data description
+----------------------------------------
+* `gwas1.imputed.example`
+
+   This data are based on the summary statistics from [the Neale Lab round 2 GWAS of UK Biobank](https://docs.google.com/spreadsheets/d/1kvPoupSzsSFBNSztMzl04xMoSC3Kcx3CrjVf4yBmESU/edit?ts=5b5f17db#gid=227859291) of **birth weight**. Results for 1,029,876 SNPs on `HDL` [imputed reference panel](Reference-panels#1029876-qced-uk-biobank-imputed-hapmap3-snps) were extracted and stored in the file.
+
+
+* `gwas2.imputed.example`
+
+   These data are based on the summary statistics from [the Neale Lab round 2 GWAS of UK Biobank](https://docs.google.com/spreadsheets/d/1kvPoupSzsSFBNSztMzl04xMoSC3Kcx3CrjVf4yBmESU/edit?ts=5b5f17db#gid=227859291) of **type 2 diabetes**. Results for 1,029,876 SNPs on `HDL` [imputed reference panel](Reference-panels#1029876-qced-uk-biobank-imputed-hapmap3-snps) were extracted and stored in the file.
+
+Estimating genetic correlation using HDL with an array reference panel
+----------------------------------------
+
+The syntax for the imputed reference panel is the same as the syntax for the array reference panel, which is described in [instruction of syntax](Syntax-and-results-of-HDL). Computation should take 15-20 minutes.
+
+#### Command line user
+
+``` 
+Rscript HDL.run.R \
+gwas1.df=/Path/to/gwas1/gwas1.imputed.example.rds \
+gwas2.df=/Path/to/gwas2/gwas2.imputed.example.rds \
+LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
+output.file=/Path/to/output/test.Rout
+```
+
+#### R user
+
+``` r
+gwas1.df <- readRDS("/Path/to/gwas1/gwas1.imputed.example.rds")
+gwas2.df <- readRDS("/Path/to/gwas2/gwas2.imputed.example.rds")
+LD.path <- "/Path/to/reference/UKB_imputed_SVD_eigen99_extraction"
+res.HDL <- HDL.rg(gwas1.example, gwas2.example, LD.path)
+res.HDL
+```
+
+HDL results
+----------------------------------------
+
+For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on the wiki. Comparing with [the `HDL` results based on array reference panel](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics#hdl-results), imputed-panel-based `HDL` provides more accurate results with lower standard error.
+ 
+```
+HDL: High-definition likelihood inference of genetic correlations
+(HDL)
+Version 1.1 (2020-02-17) installed
+Author: Zheng Ning, Xia Shen
+Maintainer: Zheng Ning <zheng.ning@ki.se>
+
+Tutorial: https://github.com/zhenin/HDL
+
+Use citation("HDL") to know how to cite this work.
+
+Analysis starts at Mon Feb 24 11:32:24 2020 
+1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 1.  
+1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 2.  
+
+Integrating piecewise results 
+The estimated rg is within (-1,1). Continuing computing standard error. 
+
+
+Genetic Correlation:  -0.2001 (0.0404)
+P:  7.38e-07
+
+Analysis finished at Mon Feb 24 11:47:44 2020 
+The results were saved to /Path/to/output/test.imputed.Rout
+```
