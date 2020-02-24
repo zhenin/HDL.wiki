@@ -12,19 +12,19 @@ Estimating genetic correlation using HDL
 
 You can simply run `HDL.run.R` like below to use `HDL` tool:
 
-``` r
+``` 
 Rscript HDL.run.R \
-gwas1.df=gwas1.array.example.rds \
-gwas2.df=gwas2.array.example.rds \
-LD.path=/Your/path/UKB_array_SVD_eigen90_extraction \
-output.file=test.Rout
+gwas1.df=/Path/to/gwas1/gwas1.array.example.rds \
+gwas2.df=/Path/to/gwas2/gwas2.array.example.rds \
+LD.path=/Path/to/reference/UKB_array_SVD_eigen90_extraction \
+output.file=/Path/to/output/test.Rout
 ```
 
 There are several arguments you should pass to `HDL`. **Please note that when you specify arguments, there should not be any space on any side of `=`.**
 
 *   Mandatory arguments
-    +   `gwas1.df`, the file of the GWAS results for trait 1, the extension should be **.rds** or **.txt**;
-    +   `gwas2.df`, the file of the GWAS results for trait 2, the extension should be **.rds** or **.txt**;
+    +   `gwas1.df`, the path to the file including the GWAS results for trait 1, the extension should be **.rds** or **.txt**;
+    +   `gwas2.df`, the path to the file including the GWAS results for trait 2, the extension should be **.rds** or **.txt**;
     +   `LD.path`, the path to the directory where linkage disequilibrium (LD) information is stored.
 *   Optional arguments
     +   `output.file`, where the log and results should be written. If you do not specify a file, the log will be printed in the console;
@@ -38,7 +38,7 @@ There are several arguments you should pass to `HDL`. **Please note that when yo
 ``` r
 data(gwas1.example)
 data(gwas2.example)
-LD.path <- "/Your/path/UKB_array_SVD_eigen90_extraction"
+LD.path <- "/Path/to/reference/UKB_array_SVD_eigen90_extraction"
 res.HDL <- HDL.rg(gwas1.example, gwas2.example, LD.path)
 res.HDL
 ```
@@ -68,7 +68,7 @@ Use citation("HDL") to know how to cite this work.
 In the next section, the proportions of overlap SNPs between GWAS summary statistics and reference panel are reported. Because a low SNP overlap leads to poor estimation, `HDL` will stop with a warning if the overlap rate is lower than 99% (i.e. more than 3,075 SNPs missing for array reference panel and 10,299 SNPs missing for imputed reference panel).  
 
 
-``` r
+``` 
 Analysis starts at Sat Feb 22 10:52:19 2020 
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 1.  
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 2.  
@@ -76,14 +76,14 @@ Analysis starts at Sat Feb 22 10:52:19 2020
 
 The following section shows whether the estimated genetic correlation (`rg`) is within (-1,1). If not, we switch to an algorithm that guarantees a constrained estimate. In `R` version and command line version without `output.file` specified, progression level will be printed as `Progress...xx%`.
 
-``` r
+``` 
 Integrating piecewise results 
 The estimated rg is within (-1,1). Continuing computing standard error. 
 ```
 
 The last section gives the genetic correlation, its standard error, and P-value based on the Wald test.
 
-``` r
+``` 
 Genetic Correlation:  -0.2354 (0.0444)
 P:  1.15e-07
 ```
