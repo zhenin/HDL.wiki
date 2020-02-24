@@ -2,15 +2,65 @@ In this example, we will illustrate the use of HDL with an [array reference pane
 
 Data description
 ----------------------------------------
+* `gwas1.array.example.rds` on GitHub, and `gwas1.example.rda` in R
+
+   These data are based on the summary statistics from [the Neale Lab round 2 GWAS of UK Biobank](https://docs.google.com/spreadsheets/d/1kvPoupSzsSFBNSztMzl04xMoSC3Kcx3CrjVf4yBmESU/edit?ts=5b5f17db#gid=227859291) of **birth weight**. Results for 307,519 SNPs on `HDL` array reference panel were extracted and stored in the file.
 
 
+* `gwas2.array.example.rds` on GitHub, and `gwas2.example.rda` in R
 
+   These data are based on the summary statistics from [the Neale Lab round 2 GWAS of UK Biobank](https://docs.google.com/spreadsheets/d/1kvPoupSzsSFBNSztMzl04xMoSC3Kcx3CrjVf4yBmESU/edit?ts=5b5f17db#gid=227859291) of **type 2 diabetes**. Results for 307,519 SNPs on `HDL` array reference panel were extracted and stored in the file.
 
 Estimating genetic correlation using HDL with an array reference panel
 ----------------------------------------
 
-Computation takes around 5 minutes.
+You can now follow the [instruction of syntax](Syntax-and-results-of-HDL) on wiki to get `HDL` results. Computation takes around 5 minutes.
+#### Command line user
+
+``` 
+Rscript HDL.run.R \
+gwas1.df=/Path/for/gwas1/gwas1.array.example.rds \
+gwas2.df=/Path/for/gwas2/gwas2.array.example.rds \
+LD.path=/Path/for/reference/UKB_array_SVD_eigen90_extraction \
+output.file=test.Rout
+```
+
+#### R user
+
+``` r
+data(gwas1.example)
+data(gwas2.example)
+LD.path <- "/Path/for/reference/UKB_array_SVD_eigen90_extraction"
+res.HDL <- HDL.rg(gwas1.example, gwas2.example, LD.path)
+res.HDL
+```
 
 HDL results
 ----------------------------------------
 
+```
+HDL: High-definition likelihood inference of genetic correlations
+(HDL)
+Version 1.1 (2020-02-17) installed
+Author: Zheng Ning, Xia Shen
+Maintainer: Zheng Ning <zheng.ning@ki.se>
+
+Tutorial: https://github.com/zhenin/HDL
+
+Use citation("HDL") to know how to cite this work.
+
+Analysis starts at Sat Feb 22 10:52:19 2020 
+307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 1.  
+307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 2.  
+
+Integrating piecewise results 
+The estimated rg is within (-1,1). Continuing computing standard error. 
+
+
+Genetic Correlation:  -0.2354 (0.0444)
+P:  1.15e-07
+
+Analysis finished at Sat Feb 22 10:56:27 2020 
+The results were saved to /Users/zhengning/Work/HDL/package/test_output/test.Rout
+```
+For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on wiki.
