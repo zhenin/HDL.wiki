@@ -14,14 +14,14 @@ Data description
 Estimating genetic correlation using HDL with an array reference panel
 ----------------------------------------
 
-You can now follow the [instruction of syntax](Syntax-and-results-of-HDL) on wiki to get `HDL` results. Computation takes around 5 minutes.
+You can now follow the [instruction of syntax](Syntax-and-results-of-HDL) on the wiki to get `HDL` results. Computation takes around 5 minutes.
 #### Command line user
 
 ``` 
 Rscript HDL.run.R \
-gwas1.df=/Path/for/gwas1/gwas1.array.example.rds \
-gwas2.df=/Path/for/gwas2/gwas2.array.example.rds \
-LD.path=/Path/for/reference/UKB_array_SVD_eigen90_extraction \
+gwas1.df=/Path/to/gwas1/gwas1.array.example.rds \
+gwas2.df=/Path/to/gwas2/gwas2.array.example.rds \
+LD.path=/Path/to/reference/UKB_array_SVD_eigen90_extraction \
 output.file=test.Rout
 ```
 
@@ -61,6 +61,6 @@ Genetic Correlation:  -0.2354 (0.0444)
 P:  1.15e-07
 
 Analysis finished at Sat Feb 22 10:56:27 2020 
-The results were saved to /Users/zhengning/Work/HDL/package/test_output/test.Rout
+The results were saved to /Path/to/reference/test.Rout
 ```
-For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on wiki.
+For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on the wiki.
