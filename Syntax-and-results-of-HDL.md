@@ -23,8 +23,8 @@ output.file=test.Rout
 There are several arguments you should pass to `HDL`. **Please note that when you specify arguments, there should not be any space on any side of `=`.**
 
 *   Mandatory arguments
-    +   `gwas1.df`, the file of the GWAS results for trait 1, the extension should be .rds or .txt;
-    +   `gwas2.df`, the file of the GWAS results for trait 2, the extension should be .rds or .txt;
+    +   `gwas1.df`, the file of the GWAS results for trait 1, the extension should be **.rds** or **.txt**;
+    +   `gwas2.df`, the file of the GWAS results for trait 2, the extension should be **.rds** or **.txt**;
     +   `LD.path`, the path to the directory where linkage disequilibrium (LD) information is stored.
 *   Optional arguments
     +   `output.file`, where the log and results should be written. If you do not specify a file, the log will be printed in the console;
