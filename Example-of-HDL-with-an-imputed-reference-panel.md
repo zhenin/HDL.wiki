@@ -1,4 +1,4 @@
-In this example, we will illustrate the use of HDL with an [imputed reference panel](Reference-panels#1029876-qced-uk-biobank-imputed-hapmap3-snps). The example files `gwas1.imputed.example` and `gwas1.array.example` can be downloaded [here](https://www.dropbox.com/sh/tdue80pjng9c45a/AACK4vyWgHLKPNL1JB6hWOD9a?dl=0). You can choose either `.rds` or `.txt` files.
+In this example, we will illustrate the use of HDL with an [imputed reference panel](Reference-panels#1029876-qced-uk-biobank-imputed-hapmap3-snps). The example files `gwas1.imputed.example` and `gwas2.imputed.example` can be downloaded [here](https://www.dropbox.com/sh/tdue80pjng9c45a/AACK4vyWgHLKPNL1JB6hWOD9a?dl=0). You can choose either `.rds` or `.txt` files.
 
 Data description
 ----------------------------------------
