@@ -39,7 +39,7 @@ res.HDL
 HDL results
 ----------------------------------------
 
-For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on the wiki. Comparing with [the `HDL` results based on array reference panel](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics#hdl-results), imputed-panel-based `HDL` provides more accurate results with lower standard error.
+For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on the wiki. Comparing with [the `HDL` results based on array reference panel](Example-of-HDL-with-an-array-reference-panel#hdl-results), imputed-panel-based `HDL` provides more accurate results with lower standard error.
  
 ```
 HDL: High-definition likelihood inference of genetic correlations
