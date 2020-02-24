@@ -1,6 +1,6 @@
 Overview
 ----------------------------------------
-In this document, you will have a glimpse of the syntax and results of HDL. For a fast illustration, we use two sets of cleaned UKB GWAS summary statistics for array SNPs as examples. `gwas1.array.example.rds` is for birth weight; `gwas2.array.example.rds` is for type 2 diabetes.
+In this document, you will have a glimpse of the syntax and results of HDL. For a fast illustration, we use two sets of cleaned UKB GWAS summary statistics for array SNPs as examples. More details about this example can be found [later](Example-of-HDL-with-an-array-reference-panel). 
 
 Please notice although we use array SNPs as reference panel here, it is recommended to use imputed SNPs as reference panel for more precise estimates (see [Reference panels](Reference-panels)). More real examples and applications can be found in the other pages of [the wiki](Home).
 
