@@ -52,7 +52,7 @@ Tutorial: https://github.com/zhenin/HDL
 
 Use citation("HDL") to know how to cite this work.
 
-Analysis starts at Mon Feb 24 11:32:24 2020 
+Analysis starts on Mon Feb 24 11:32:24 2020 
 1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 1.  
 1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 2.  
 
