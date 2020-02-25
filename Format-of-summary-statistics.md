@@ -24,6 +24,14 @@ However, we have prepared an R script `HDL.data.wrangling.R` to make the transfo
 
 `HDL.data.wrangling.R` has some built-in functions for transforming GWASs from typical analyses and consortia. **However, the current version supports only [the Neale Lab round 2 GWAS of UK Biobank](https://docs.google.com/spreadsheets/d/1kvPoupSzsSFBNSztMzl04xMoSC3Kcx3CrjVf4yBmESU/edit?ts=5b5f17db#gid=227859291)**. The performance of `HDL.data.wrangling.R` for other typical GWASs is still under testing. 
 
+Before we start, you need to download dictionary files to "translate" the variants in the Neale Lab's GWAS into SNPs which can be understood by `HDL`. You can use `wget`:
+```
+wget https://www.dropbox.com/s/9x44r5lxy5oqz6s/snp.dictionary.imputed.rda?dl=0 \
+-O /Path/to/reference/snp.dictionary.imputed.rda
+```
+
+Or you can directly download them [here](https://www.dropbox.com/sh/a6vae0fke82szpo/AADusiB1SHNV82W5JJqIqJpNa?dl=0). **Note: Please make sure that the dictionary file is in the directory where the reference panel files located**.
+
 Here we take the GWAS results for **birth weight** as an example (file name: `20002_1223.gwas.imputed_v3.both_sexes.tsv`, see [this page](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics#downloading-gwas-summary-statistics) about downloading the data). You can run `HDL.data.wrangling.R` like below 
 
 ``` 
