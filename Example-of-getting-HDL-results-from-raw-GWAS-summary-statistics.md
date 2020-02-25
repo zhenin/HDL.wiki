@@ -87,3 +87,5 @@ P:  7.38e-07
 Analysis finished at Tue Feb 25 22:21:54 2020 
 The results were saved to /Path/to/output/test.raw.gwas.Rout
 ```
+
+Cheers!
