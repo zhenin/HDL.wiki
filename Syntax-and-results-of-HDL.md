@@ -25,7 +25,7 @@ There are several arguments you should pass to `HDL.run.R`. **Please note that w
 *   Mandatory arguments
     +   `gwas1.df`, the path to the file including the GWAS results for trait 1, the extension should be **.rds** or **.txt**;
     +   `gwas2.df`, the path to the file including the GWAS results for trait 2, the extension should be **.rds** or **.txt**;
-    +   `LD.path`, the path to the directory where linkage disequilibrium (LD) information is stored.
+    +   `LD.path`, the path to the directory where linkage disequilibrium (LD) information is stored (i.e. where the reference panel located).
 *   Optional arguments
     +   `output.file`, where the log and results should be written. If you do not specify a file, the log will be printed in the console;
     +   `Nref`, the sample size of the reference sample where LD is computed. If the default UK Biobank reference sample is used, Nref = 336000;
