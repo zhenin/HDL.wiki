@@ -30,6 +30,8 @@ gunzip /Path/to/gwas2/20002_1223.gwas.imputed_v3.both_sexes.tsv.gz
 
 Preparing input data for `HDL`
 ----------------------------------------
+
+Next, we should transform the raw GWAS summary statistics to [the format](https://github.com/zhenin/HDL#what-data-are-required) that `HDL` can read. The transformed data should include 
 Current work for Neale lab GWAS, others testing
 
 
