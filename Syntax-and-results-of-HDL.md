@@ -20,7 +20,7 @@ LD.path=/Path/to/reference/UKB_array_SVD_eigen90_extraction \
 output.file=/Path/to/output/test.Rout
 ```
 
-There are several arguments you should pass to `HDL`. **Please note that when you specify arguments, there should not be any space on any side of `=`.**
+There are several arguments you should pass to `HDL.run.R`. **Please note that when you specify arguments, there should not be any space on any side of `=`.**
 
 *   Mandatory arguments
     +   `gwas1.df`, the path to the file including the GWAS results for trait 1, the extension should be **.rds** or **.txt**;
