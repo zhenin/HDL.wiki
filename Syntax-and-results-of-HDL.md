@@ -69,7 +69,7 @@ In the next section, the proportions of overlap SNPs between GWAS summary statis
 
 
 ``` 
-Analysis starts at Sat Feb 22 10:52:19 2020 
+Analysis starts on Sat Feb 22 10:52:19 2020 
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 1.  
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 2.  
 ```
