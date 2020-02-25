@@ -2,6 +2,8 @@
 
 #### [Reference panels](Reference-panels) 
 
+#### [Format of summary statistics](Format-of-summary-statistics) 
+
 #### [Syntax and results of HDL](Syntax-and-results-of-HDL)
 
 #### [Example: HDL with an array reference panel](Example-of-HDL-with-an-array-reference-panel)
