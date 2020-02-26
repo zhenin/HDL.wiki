@@ -19,7 +19,17 @@ The correct MD5 hash should be `750bae5b2e52a6983f0b6f52311835fe` and `5f884b01d
 Preparing input data for `HDL`
 ----------------------------------------
 
-Next, we can follow [this instruction](Format-of-summary-statistics) to transform the raw GWAS summary statistics to the format that `HDL` can read. You can use the commands
+Next, we can follow [this instruction](Format-of-summary-statistics) to transform the raw GWAS summary statistics to the format that `HDL` can read. 
+
+To use the built-in function for the Neale Lab's GWAS, please be sure that you have downloaded [the dictionary files](Format-of-summary-statistics#the-gwas-is-downloaded-from-a-typical-analysisconsortium). You can use `wget`:
+```
+wget https://www.dropbox.com/s/9x44r5lxy5oqz6s/snp.dictionary.imputed.rda?dl=0 \
+-O /Path/to/reference/snp.dictionary.imputed.rda
+```
+
+Or you can directly download them [here](https://www.dropbox.com/sh/a6vae0fke82szpo/AADusiB1SHNV82W5JJqIqJpNa?dl=0). **Note: Please make sure that the dictionary file is in the directory where the reference panel files located**.
+
+Now, you can use the commands
 
 ```
 Rscript /Path/to/HDL/HDL.data.wrangling.R \
