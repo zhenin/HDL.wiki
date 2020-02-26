@@ -32,11 +32,11 @@ wget https://www.dropbox.com/s/9x44r5lxy5oqz6s/snp.dictionary.imputed.rda?dl=0 \
 
 Or you can directly download them [here](https://www.dropbox.com/sh/a6vae0fke82szpo/AADusiB1SHNV82W5JJqIqJpNa?dl=0). **Note: Please make sure that the dictionary file is in the directory where the reference panel files located**.
 
-Here we take the GWAS results for **birth weight** as an example (file name: `20002_1223.gwas.imputed_v3.both_sexes.tsv`, see [this page](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics#downloading-gwas-summary-statistics) about downloading the data). You can run `HDL.data.wrangling.R` like below 
+Here we take the GWAS results for **birth weight** as an example (file name: `20002_1223.gwas.imputed_v3.both_sexes.tsv.bgz`, see [this page](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics#downloading-gwas-summary-statistics) about downloading the data). You can run `HDL.data.wrangling.R` like below 
 
 ``` 
 Rscript HDL.data.wrangling.R \
-gwas.path=/Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv \
+gwas.file=/Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv.bgz \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 GWAS.type=UKB.Neale
 output.file=/Path/to/output/test
@@ -45,12 +45,12 @@ output.file=/Path/to/output/test
 In this case, there are several arguments you should pass to `HDL.data.wrangling.R`. **Please note that when you specify arguments, there should not be any space on any side of `=`.**
 
 *   Mandatory arguments
-    +   `gwas.path`, the path to the downloaded GWAS results;
+    +   `gwas.file`, the path to the downloaded GWAS results;
     +   `LD.path`, the path to the directory where linkage disequilibrium (LD) information is stored (i.e. where the reference panel located);
     +   `GWAS.type`, which analysis/consortium the GWAS is from. Here are the values for the analyses and consortia supported by the current version of `HDL.data.wrangling.R`:
         - `UKB.Neale`: [The Neale Lab round 2 GWAS of UK Biobank](https://docs.google.com/spreadsheets/d/1kvPoupSzsSFBNSztMzl04xMoSC3Kcx3CrjVf4yBmESU/edit?ts=5b5f17db#gid=227859291)
 *   Optional arguments
-    +   `output.file`, the path and file name where the transformed data should be saved. If specified, the transformed data will be saved as `output.file.hdl.rds`. If not specified, the transformed data will be saved as `gwas.path.hdl.rds`. 
+    +   `output.file`, the path and file name where the transformed data should be saved. If specified, the transformed data will be saved as `output.file.hdl.rds`. If not specified, the transformed data will be saved as `gwas.file.hdl.rds`. 
 
 During data wrangling, for the above example, these messages will be printed:
 ```
@@ -81,7 +81,7 @@ You should use the below command to run `HDL.data.wrangling.R`
 
 ```
 Rscript HDL.data.wrangling.R \
-gwas.path=/Path/to/gwas/your.gwas.txt \
+gwas.file=/Path/to/gwas/your.gwas.txt \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 SNP=rsid A1=alt A2=ref N=n_complete_samples Z=tstat \
 output.file=/Path/to/output/test
@@ -89,7 +89,7 @@ output.file=/Path/to/output/test
 or
 ```
 Rscript HDL.data.wrangling.R \
-gwas.path=/Path/to/gwas/your.gwas.txt \
+gwas.file=/Path/to/gwas/your.gwas.txt \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 SNP=rsid A1=alt A2=ref N=n_complete_samples b=beta se=se \
 output.file=/Path/to/output/test
