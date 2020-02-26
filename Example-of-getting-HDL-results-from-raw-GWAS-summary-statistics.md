@@ -16,34 +16,22 @@ wget https://www.dropbox.com/s/0cjl1yv2dm1ipf2/20002_1223.gwas.imputed_v3.both_s
 ```
 The correct MD5 hash should be `750bae5b2e52a6983f0b6f52311835fe` and `5f884b01d9cb53e3b6a129d78a896f82` respectively. The size of each compressed GWAS file is around 500 MB.
 
-You can then unzip the files by
-```
-mv /Path/to/gwas/20022_irnt.gwas.imputed_v3.both_sexes.tsv.bgz \
-/Path/to/gwas/20022_irnt.gwas.imputed_v3.both_sexes.tsv.gz
-gunzip /Path/to/gwas/20022_irnt.gwas.imputed_v3.both_sexes.tsv.gz
-
-mv /Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv.bgz \
-/Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv.gz
-gunzip /Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv.gz
-```
-
-
 Preparing input data for `HDL`
 ----------------------------------------
 
 Next, we can follow [this instruction](Format-of-summary-statistics) to transform the raw GWAS summary statistics to the format that `HDL` can read. You can use the commands
 
 ```
-Rscript HDL.data.wrangling.R \
-gwas.path=/Path/to/gwas/20022_irnt.gwas.imputed_v3.both_sexes.tsv \
+Rscript /Path/to/HDL/HDL.data.wrangling.R \
+gwas.file=/Path/to/gwas/20022_irnt.gwas.imputed_v3.both_sexes.tsv.bgz \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
-GWAS.type=UKB.Neale
+GWAS.type=UKB.Neale \
 output.file=/Path/to/gwas/gwas1
 
-Rscript HDL.data.wrangling.R \
-gwas.path=/Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv \
+Rscript /Path/to/HDL/HDL.data.wrangling.R \
+gwas.file=/Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv.bgz \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
-GWAS.type=UKB.Neale
+GWAS.type=UKB.Neale \
 output.file=/Path/to/gwas/gwas2
 ```
 After data wrangling, the two transformed GWAS `gwas1.hdl.rds` and`gwas2.hdl.rds` located at `/Path/to/gwas/` are ready for `HDL`.
@@ -53,9 +41,9 @@ Running `HDL` and get results
 
 Now everything is ready. You can simply run this command to get `HDL` results
 ```
-Rscript HDL.run.R \
-gwas1.df=/Path/to/gwas/gwas1.rds \
-gwas2.df=/Path/to/gwas/gwas2.rds \
+Rscript /Path/to/HDL/HDL.run.R \
+gwas1.df=/Path/to/gwas/gwas1.hdl.rds \
+gwas2.df=/Path/to/gwas/gwas2.hdl.rds \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 output.file=/Path/to/output/test.raw.gwas.Rout
 ```
