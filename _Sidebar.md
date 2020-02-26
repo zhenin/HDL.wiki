@@ -1,5 +1,7 @@
 #### [Home](Home) 
 
+#### [Installation](Installation)
+
 #### [Reference panels](Reference-panels) 
 
 #### [Format of summary statistics](Format-of-summary-statistics) 
