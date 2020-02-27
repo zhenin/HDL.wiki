@@ -21,28 +21,30 @@ Preparing input data for `HDL`
 
 Next, we can follow [this instruction](Format-of-summary-statistics) to transform the raw GWAS summary statistics to the format that `HDL` can read. 
 
-To use the built-in function for the Neale Lab's GWAS, please be sure that you have downloaded [the dictionary files](Format-of-summary-statistics#the-gwas-is-downloaded-from-a-typical-analysisconsortium). You can use `wget`:
+To use the built-in function for transforming the Neale Lab's GWAS, **please make sure** that you have downloaded [the dictionary files](Format-of-summary-statistics#the-gwas-is-downloaded-from-a-typical-analysisconsortium). You can use `wget`:
 ```
 wget https://www.dropbox.com/s/9x44r5lxy5oqz6s/snp.dictionary.imputed.rda?dl=0 \
 -O /Path/to/reference/snp.dictionary.imputed.rda
 ```
 
-Or you can directly download them [here](https://www.dropbox.com/sh/a6vae0fke82szpo/AADusiB1SHNV82W5JJqIqJpNa?dl=0). **Note: Please make sure that the dictionary file is in the directory where the reference panel files located**.
+Or you can directly download it [here](https://www.dropbox.com/sh/a6vae0fke82szpo/AADusiB1SHNV82W5JJqIqJpNa?dl=0). **Note: If you download it manually, please make sure that the dictionary file is in the directory where the reference panel files located**.
 
-Now, you can use the commands
+Now, you can use `HDL.data.wrangling.R` to do data wrangling using commands
 
 ```
 Rscript /Path/to/HDL/HDL.data.wrangling.R \
 gwas.file=/Path/to/gwas/20022_irnt.gwas.imputed_v3.both_sexes.tsv.bgz \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 GWAS.type=UKB.Neale \
-output.file=/Path/to/gwas/gwas1
+output.file=/Path/to/gwas/gwas1 \
+log.file=/Path/to/log/gwas1
 
 Rscript /Path/to/HDL/HDL.data.wrangling.R \
 gwas.file=/Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv.bgz \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 GWAS.type=UKB.Neale \
-output.file=/Path/to/gwas/gwas2
+output.file=/Path/to/gwas/gwas2 \
+log.file=/Path/to/log/gwas2
 ```
 After data wrangling, the two transformed GWAS `gwas1.hdl.rds` and`gwas2.hdl.rds` located at `/Path/to/gwas/` are ready for `HDL`.
 
