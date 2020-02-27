@@ -18,7 +18,7 @@ You can now follow the [instruction of syntax](Syntax-and-results-of-HDL) on the
 #### Command line user
 
 ``` 
-Rscript HDL.run.R \
+Rscript /Path/to/HDL/HDL.run.R \
 gwas1.df=/Path/to/gwas1/gwas1.array.example.rds \
 gwas2.df=/Path/to/gwas2/gwas2.array.example.rds \
 LD.path=/Path/to/reference/UKB_array_SVD_eigen90_extraction \
