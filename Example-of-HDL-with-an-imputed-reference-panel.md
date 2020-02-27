@@ -19,7 +19,7 @@ The syntax for the imputed reference panel is the same as the syntax for the arr
 #### Command line user
 
 ``` 
-Rscript HDL.run.R \
+Rscript /Path/to/HDL/HDL.run.R \
 gwas1.df=/Path/to/gwas1/gwas1.imputed.example.rds \
 gwas2.df=/Path/to/gwas2/gwas2.imputed.example.rds \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
