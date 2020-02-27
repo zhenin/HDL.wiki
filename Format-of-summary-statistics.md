@@ -30,16 +30,17 @@ wget https://www.dropbox.com/s/9x44r5lxy5oqz6s/snp.dictionary.imputed.rda?dl=0 \
 -O /Path/to/reference/snp.dictionary.imputed.rda
 ```
 
-Or you can directly download them [here](https://www.dropbox.com/sh/a6vae0fke82szpo/AADusiB1SHNV82W5JJqIqJpNa?dl=0). **Note: Please make sure that the dictionary file is in the directory where the reference panel files located**.
+Or you can directly download them [here](https://www.dropbox.com/sh/a6vae0fke82szpo/AADusiB1SHNV82W5JJqIqJpNa?dl=0). **Note: If you download it manually, please make sure that the dictionary file is in the directory where the reference panel files located**.
 
-Here we take the GWAS results for **birth weight** as an example (file name: `20002_1223.gwas.imputed_v3.both_sexes.tsv.bgz`, see [this page](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics#downloading-gwas-summary-statistics) about downloading the data). You can run `HDL.data.wrangling.R` like below 
+Here we take the GWAS results for **birth weight** as an example (file name: `20022_irnt.gwas.imputed_v3.both_sexes.tsv.bgz`, see [this page](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics#downloading-gwas-summary-statistics) about downloading the data). You can run `HDL.data.wrangling.R` like below 
 
 ``` 
 Rscript HDL.data.wrangling.R \
-gwas.file=/Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv.bgz \
+gwas.file=/Path/to/gwas/20022_irnt.gwas.imputed_v3.both_sexes.tsv.bgz \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
-GWAS.type=UKB.Neale
-output.file=/Path/to/output/test
+GWAS.type=UKB.Neale \
+output.file=/Path/to/gwas/gwas1 \
+log.file=/Path/to/log/gwas1
 ```
 
 In this case, there are several arguments you should pass to `HDL.data.wrangling.R`. **Please note that when you specify arguments, there should not be any space on any side of `=`.**
@@ -51,17 +52,19 @@ In this case, there are several arguments you should pass to `HDL.data.wrangling
         - `UKB.Neale`: [The Neale Lab round 2 GWAS of UK Biobank](https://docs.google.com/spreadsheets/d/1kvPoupSzsSFBNSztMzl04xMoSC3Kcx3CrjVf4yBmESU/edit?ts=5b5f17db#gid=227859291)
 *   Optional arguments
     +   `output.file`, the path and file name where the transformed data should be saved. If specified, the transformed data will be saved as `output.file.hdl.rds`. If not specified, the transformed data will be saved as `gwas.file.hdl.rds`. 
+    +   `log.file`, the path and file name where the log should be saved. If specified, the log will be saved as `log.file.txt`. If not specified, the log will not be saved. 
 
 During data wrangling, for the above example, these messages will be printed:
 ```
 Program starts on Tue Feb 25 12:23:39 2020
-Loading GWAS summary statistics from  /Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv
+Loading GWAS summary statistics from /Path/to/gwas/20002_1223.gwas.imputed_v3.both_sexes.tsv.bgz
 Data is loaded successfully. Data wrangling starts.
 Data wrangling completed.
 1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS.
-The output is saved to /Path/to/output/test.hdl.rds
+The output is saved to /Path/to/gwas/gwas1.hdl.rds
+The log is saved to /Path/to/log/gwas1.txt 
 ```
-As the last line of the above message suggests, the transformed GWAS is saved as `/Path/to/output/test.hdl.rds` and is ready as input for `HDL`. 
+As the last lines of the above message suggest, the transformed GWAS is saved as `/Path/to/gwas/gwas1.hdl.rds` and is ready as input for `HDL`. 
 
 ### The GWAS is from other sources
 
@@ -84,7 +87,8 @@ Rscript HDL.data.wrangling.R \
 gwas.file=/Path/to/gwas/your.gwas.txt \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 SNP=rsid A1=alt A2=ref N=n_complete_samples Z=tstat \
-output.file=/Path/to/output/test
+output.file=/Path/to/gwas/test \
+log.file=/Path/to/log/test
 ```
 or
 ```
@@ -92,5 +96,6 @@ Rscript HDL.data.wrangling.R \
 gwas.file=/Path/to/gwas/your.gwas.txt \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 SNP=rsid A1=alt A2=ref N=n_complete_samples b=beta se=se \
-output.file=/Path/to/output/test
+output.file=/Path/to/gwas/test \
+log.file=/Path/to/log/test
 ```
