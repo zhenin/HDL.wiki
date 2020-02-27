@@ -35,7 +35,7 @@ Or you can directly download them [here](https://www.dropbox.com/sh/a6vae0fke82s
 Here we take the GWAS results for **birth weight** as an example (file name: `20022_irnt.gwas.imputed_v3.both_sexes.tsv.bgz`, see [this page](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics#downloading-gwas-summary-statistics) about downloading the data). You can run `HDL.data.wrangling.R` like below 
 
 ``` 
-Rscript HDL.data.wrangling.R \
+Rscript /Path/to/HDL/HDL.data.wrangling.R \
 gwas.file=/Path/to/gwas/20022_irnt.gwas.imputed_v3.both_sexes.tsv.bgz \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 GWAS.type=UKB.Neale \
@@ -83,7 +83,7 @@ In this case, instead of specifying `GWAS.type`, you need to explicitly tell `HD
 You should use the below command to run `HDL.data.wrangling.R`
 
 ```
-Rscript HDL.data.wrangling.R \
+Rscript /Path/to/HDL/HDL.data.wrangling.R \
 gwas.file=/Path/to/gwas/your.gwas.txt \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 SNP=rsid A1=alt A2=ref N=n_complete_samples Z=tstat \
@@ -92,7 +92,7 @@ log.file=/Path/to/log/test
 ```
 or
 ```
-Rscript HDL.data.wrangling.R \
+Rscript /Path/to/HDL/HDL.data.wrangling.R \
 gwas.file=/Path/to/gwas/your.gwas.txt \
 LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction \
 SNP=rsid A1=alt A2=ref N=n_complete_samples b=beta se=se \
