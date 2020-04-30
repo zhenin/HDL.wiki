@@ -32,7 +32,7 @@ output.file=/Path/to/output/test.Rout
 gwas1.df <- readRDS("/Path/to/gwas1/gwas1.imputed.example.rds")
 gwas2.df <- readRDS("/Path/to/gwas2/gwas2.imputed.example.rds")
 LD.path <- "/Path/to/reference/UKB_imputed_SVD_eigen99_extraction"
-res.HDL <- HDL.rg(gwas1.example, gwas2.example, LD.path)
+res.HDL <- HDL.rg(gwas1.df, gwas2.df, LD.path)
 res.HDL
 ```
 
