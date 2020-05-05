@@ -1,6 +1,6 @@
 #### [Home](Home) 
 
-#### [Installation](Installation)
+#### [Installation](Installation-and-update)
 
 #### [Reference panels](Reference-panels) 
 
