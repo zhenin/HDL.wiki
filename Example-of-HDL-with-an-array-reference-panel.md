@@ -40,27 +40,33 @@ HDL results
 
 For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on the wiki.
 ```
-HDL: High-definition likelihood inference of genetic correlations
-(HDL)
-Version 1.1 (2020-02-17) installed
+Function arguments:
+gwas1.df=/Path/to/gwas1/gwas1.array.example.rds
+gwas2.df=/Path/to/gwas2/gwas2.array.example.rds
+LD.path=/Path/to/reference/UKB_array_SVD_eigen90_extraction
+output.file=/Path/to/output/test.Rout
+
+HDL: High-definition likelihood inference of genetic correlations (HDL)
+Version 1.5.0 (2020-05-05) installed
 Author: Zheng Ning, Xia Shen
 Maintainer: Zheng Ning <zheng.ning@ki.se>
-
 Tutorial: https://github.com/zhenin/HDL
-
 Use citation("HDL") to know how to cite this work.
 
-Analysis starts on Sat Feb 22 10:52:19 2020 
-307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 1.  
-307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 2.  
+Analysis starts on Tue May  5 16:16:45 2020
+307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 1.
+307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 2.
 
-Integrating piecewise results 
-The estimated rg is within (-1,1). Continuing computing standard error. 
+Integrating piecewise results
+Continuing computing standard error with jackknife
 
 
+Heritability of phenotype 1:  0.1609 (0.0076)
+Heritability of phenotype 2:  0.0131 (0.0015)
+Genetic Covariance:  -0.0108 (0.002)
 Genetic Correlation:  -0.2354 (0.0444)
 P:  1.15e-07
 
-Analysis finished at Sat Feb 22 10:56:27 2020 
+Analysis finished at Tue May  5 16:18:14 2020
 The results were saved to /Path/to/output/test.Rout
 ```
