@@ -1,17 +1,17 @@
-#### [Home](Home) 
+### [Home](Home) 
 
-#### [Installation](Installation-and-update)
+### [Installation and update](Installation-and-update)
 
-#### [Reference panels](Reference-panels) 
+### [Reference panels](Reference-panels) 
 
-#### [Format of summary statistics](Format-of-summary-statistics) 
+### [Format of summary statistics](Format-of-summary-statistics) 
 
-#### [Syntax and results of HDL](Syntax-and-results-of-HDL)
+### [Syntax and results of HDL](Syntax-and-results-of-HDL)
 
-#### [Example: HDL with an array reference panel](Example-of-HDL-with-an-array-reference-panel)
+### [Example: HDL with an array reference panel](Example-of-HDL-with-an-array-reference-panel)
 
-#### [Example: HDL with an imputed reference panel](Example-of-HDL-with-an-imputed-reference-panel)
+### [Example: HDL with an imputed reference panel](Example-of-HDL-with-an-imputed-reference-panel)
 
-#### [Example: Getting HDL results from raw GWAS summary statistics](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics)	
+### [Example: Getting HDL results from raw GWAS summary statistics](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics)	
 
  
