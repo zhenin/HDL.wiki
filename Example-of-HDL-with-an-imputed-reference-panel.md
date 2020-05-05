@@ -42,27 +42,33 @@ HDL results
 For how to read `HDL` output, please refer to the [instruction](Syntax-and-results-of-HDL#reading-hdl-results) on the wiki. Comparing with [the `HDL` results based on array reference panel](Example-of-HDL-with-an-array-reference-panel#hdl-results), imputed-panel-based `HDL` provides more accurate results with lower standard error.
  
 ```
-HDL: High-definition likelihood inference of genetic correlations
-(HDL)
-Version 1.1 (2020-02-17) installed
+Function arguments:
+gwas1.df=/Path/to/gwas1/gwas1.imputed.example.rds
+gwas2.df=/Path/to/gwas2/gwas2.imputed.example.rds
+LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction
+output.file=/Path/to/output/test.Rout
+
+HDL: High-definition likelihood inference of genetic correlations (HDL)
+Version 1.3.0 (2020-05-05) installed
 Author: Zheng Ning, Xia Shen
 Maintainer: Zheng Ning <zheng.ning@ki.se>
-
 Tutorial: https://github.com/zhenin/HDL
-
 Use citation("HDL") to know how to cite this work.
 
-Analysis starts on Mon Feb 24 11:32:24 2020 
-1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 1.  
-1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 2.  
+Analysis starts on Tue May  5 16:32:04 2020
+1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 1.
+1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 2.
 
-Integrating piecewise results 
-The estimated rg is within (-1,1). Continuing computing standard error. 
+Integrating piecewise results
+Continuing computing standard error with jackknife
 
 
+Heritability of phenotype 1:  0.1241 (0.0056)
+Heritability of phenotype 2:  0.01 (0.0011)
+Genetic Covariance:  -0.007 (0.0013)
 Genetic Correlation:  -0.2001 (0.0404)
 P:  7.38e-07
 
-Analysis finished at Mon Feb 24 11:47:44 2020 
-The results were saved to /Path/to/output/test.imputed.Rout
+Analysis finished at Tue May  5 16:50:54 2020
+The results were saved to /Path/to/output/test.Rout
 ```
