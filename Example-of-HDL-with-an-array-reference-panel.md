@@ -14,7 +14,7 @@ Data description
 Estimating genetic correlation using HDL with an array reference panel
 ----------------------------------------
 
-You can now follow the [instruction of syntax](Syntax-and-results-of-HDL) on the wiki to get `HDL` results. Computation takes around 5 minutes.
+You can now follow the [instruction of syntax](Syntax-and-results-of-HDL) on the wiki to get `HDL` results. Computation takes around 5 minutes without parallelism. With 4 cores, it takes around 1.5 minutes.
 #### Command line user
 
 ``` 
