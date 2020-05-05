@@ -14,7 +14,7 @@ Data description
 Estimating genetic correlation using HDL with an array reference panel
 ----------------------------------------
 
-The syntax for the imputed reference panel is the same as the syntax for the array reference panel, which is described in [instruction of syntax](Syntax-and-results-of-HDL). Computation should take 15-20 minutes.
+The syntax for the imputed reference panel is the same as the syntax for the array reference panel, which is described in [instruction of syntax](Syntax-and-results-of-HDL). Computation should take 15-20 minutes without parallelism. With 4 cores, it takes around 5 minutes.
 
 #### Command line user
 
