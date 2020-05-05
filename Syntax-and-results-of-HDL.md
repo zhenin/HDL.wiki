@@ -1,11 +1,11 @@
 Overview
 ----------------------------------------
-In this document, you will have a glimpse of the syntax and results of HDL. For a fast illustration, we use two sets of cleaned UKB GWAS summary statistics for array SNPs as examples. More details about this example can be found [later](Example-of-HDL-with-an-array-reference-panel). 
+In this document, you will have a glimpse of the syntax and results of `HDL`, as well as how to use its parallel version to speed up. For a fast illustration, we use two sets of cleaned UKB GWAS summary statistics for array SNPs as examples. More details about this example can be found [later](Example-of-HDL-with-an-array-reference-panel). 
 
 Please notice although we use array SNPs as reference panel here, it is recommended to use imputed SNPs as reference panel for more precise estimates (see [Reference panels](Reference-panels)). More real examples and applications can be found in the other pages of [the wiki](Home).
 
 
-Estimating genetic correlation using HDL
+Estimating genetic correlation using `HDL`
 ----------------------------------------
 
 #### Command line user
@@ -48,42 +48,78 @@ A list is returned with
 -   `rg`, the estimation of genetic correlation.
 -   `rg.se`, the standard error of estimated genetic correlation.
 -   `P`, the Wald test P-value for `rg`.
+-   `estimates.df`, a detailed matrix includes the estimates and standard errors of heritabilities, genetic covariance and genetic correlation.
 
-Reading HDL results
+Reading `HDL` results
 -------------------
 
-The first section provides some basic information of `HDL`:
+The first section shows specified arguments :
 ``` 
-HDL: High-definition likelihood inference of genetic correlations
-(HDL)
-Version 1.1 (2020-02-17) installed
+Function arguments:
+gwas1.df=/opt/working/wilson/projects/prj_990_ldsc_enrich/hdl_test/HDL/gwas1.array.example.rds
+gwas2.df=/opt/working/wilson/projects/prj_990_ldsc_enrich/hdl_test/HDL/gwas2.array.example.rds
+LD.path=/opt/storage/wilson/projects/prj_994_UKB_ldscore/UKB_array_SVD_eigen90_extraction/
+output.file=/opt/working/wilson/projects/prj_990_ldsc_enrich/hdl_test/test.out
+```
+
+Followed by some basic information about the installed version of `HDL`:
+```
+HDL: High-definition likelihood inference of genetic correlations (HDL)
+Version 1.3.0 (2020-05-05) installed
 Author: Zheng Ning, Xia Shen
 Maintainer: Zheng Ning <zheng.ning@ki.se>
-
 Tutorial: https://github.com/zhenin/HDL
-
 Use citation("HDL") to know how to cite this work.
 ```
 
-In the next section, the proportions of overlap SNPs between GWAS summary statistics and reference panel are reported. Because a low SNP overlap leads to poor estimation, `HDL` will stop with a warning if the overlap rate is lower than 99% (i.e. more than 3,075 SNPs missing for array reference panel and 10,299 SNPs missing for imputed reference panel).  
+In the next section, the proportions of overlap SNPs between GWAS summary statistics and reference panel are reported. Because a low SNP overlap leads to poor estimation, `HDL` will generate a warning if the overlap rate is lower than 99% (i.e. more than 3,075 SNPs missing for array reference panel and 10,299 SNPs missing for imputed reference panel).  
 
 
 ``` 
-Analysis starts on Sat Feb 22 10:52:19 2020 
+Analysis starts on Tue May  5 15:26:41 2020
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 1.  
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 2.  
 ```
 
-The following section shows whether the estimated genetic correlation (`rg`) is within (-1,1). If not, we switch to an algorithm that guarantees a constrained estimate. In `R` version and command line version without `output.file` specified, progression level will be printed as `Progress...xx%`.
+The last section gives the genetic correlation, its standard error, and P-value based on the Wald test. The estimates and standard errors of heritabilities and genetic covariance are also provided.
 
 ``` 
-Integrating piecewise results 
-The estimated rg is within (-1,1). Continuing computing standard error. 
-```
-
-The last section gives the genetic correlation, its standard error, and P-value based on the Wald test.
-
-``` 
+Heritability of phenotype 1:  0.1609 (0.0076)
+Heritability of phenotype 2:  0.0131 (0.0015)
+Genetic Covariance:  -0.0108 (0.002)
 Genetic Correlation:  -0.2354 (0.0444)
 P:  1.15e-07
+```
+
+Note: Although estimates of heritabilities and genetic covariance are also provided, they should be interpreted with caution. For LDSC, there have been some concerns about the potential bias when estimates these quantities. However, the estimate of genetic correlation is much more robust due to its ratio form. As HDL is a natural extension of LDSC, we suggest focusing the application of HDL on estimating genetic correlations. Please see more details and discussions on this in the HDL paper.
+
+Using parallel computing to speed up `HDL`
+----------------------------------------
+If there are multiple cores available in your machine or server, they can be fully used to greatly speed up `HDL`. We have prepared a function `HDL.rg.parallel` to make parallelism very simple.
+
+#### Command line user
+You can run `HDL.parallel.run.R` like below to use the parallel version of `HDL` with two cores. 
+
+``` 
+Rscript /Path/to/HDL/HDL.parallel.run.R \
+gwas1.df=/Path/to/gwas1/gwas1.array.example.rds \
+gwas2.df=/Path/to/gwas2/gwas2.array.example.rds \
+LD.path=/Path/to/reference/UKB_array_SVD_eigen90_extraction \
+output.file=/Path/to/output/test.Rout \
+numCores=2
+```
+Comparing to a non-parallel `HDL` run, there are only two changes in syntax:
+1. You should use `HDL.parallel.run.R` instead of `HDL.run.R`;
+2. The number of cores to be used should be specified with the argument `numCores`.
+
+#### R user
+
+`HDL.rg.parallel` is the function to perform parallel `HDL`. Same as the only change in the command line version, there is an extra argument `numCores` to specify the number of cores to be used:
+
+``` r
+data(gwas1.example)
+data(gwas2.example)
+LD.path <- "/Path/to/reference/UKB_array_SVD_eigen90_extraction"
+res.HDL <- HDL.rg(gwas1.example, gwas2.example, LD.path, numCores = 2)
+res.HDL
 ```
