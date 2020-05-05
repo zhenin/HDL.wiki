@@ -1,6 +1,6 @@
 Welcome to the `HDL` wiki! 
 
-First of all, you can follow [this page](Installation) to install `HDL`.
+First of all, you can follow [this page](Installation-and-update) to install `HDL`.
 
 If this is your first time to use `HDL`, you may start with [the instruction](Reference-panels) on how to download the reference panel, i.e. the pre-computed eigenvalues and eigenvectors of LD matrices. While waiting, you may take this time to get familiar with (i) [the format of summary statistics](Format-of-summary-statistics) for `HDL`, and (2) [the syntax and results](Syntax-and-results-of-HDL) of `HDL`. 
 
