@@ -47,7 +47,7 @@ library(HDL)
 On some server, you may have to install the package in your user directory via 
 
 ``` r
-with_libpaths(new = "/usr/lib/R/site-library/", install_github("zhenin/HDL/HDL"))
+with_libpaths(new = Sys.getenv("R_LIBS_USER"), install_github("zhenin/HDL/HDL"))
 ```
 
 ## Updating HDL
