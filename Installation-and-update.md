@@ -44,6 +44,12 @@ and load the package via:
 library(HDL)
 ```
 
+On some server, you may have to install the package in your user directory via 
+
+``` r
+with_libpaths(new = "/usr/lib/R/site-library/", install_github("zhenin/HDL/HDL"))
+```
+
 ## Updating HDL
 
 #### Command line user
