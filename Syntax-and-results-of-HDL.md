@@ -30,6 +30,7 @@ There are several arguments you should pass to `HDL.run.R`. **Please note that w
     +   `output.file`, where the log and results should be written. If you do not specify a file, the log will be printed in the console;
     +   `Nref`, the sample size of the reference sample where LD is computed. If the default UK Biobank reference sample is used, Nref = 336000;
     +   `N0`, the number of individuals included in both cohorts. However, the estimated genetic correlation is usually robust against misspecified N0. If not given, the default value is set to the minimum sample size across all SNPs in cohort 1 and cohort 2.
+    +   `eigen.cut`, which eigenvalues and eigenvectors in each LD score matrix should be used for HDL. Users are allowed to specify a numeric value between 0 and 1 for eigen.cut. For example, eigen.cut = 0.99 means using the leading eigenvalues explaining 99 and their correspondent eigenvectors. If the default 'automatic' is used, the eigen.cut gives the most stable heritability estimates will be used.
 
 #### R user
 
@@ -49,6 +50,7 @@ A list is returned with
 -   `rg.se`, the standard error of estimated genetic correlation.
 -   `P`, the Wald test P-value for `rg`.
 -   `estimates.df`, a detailed matrix includes the estimates and standard errors of heritabilities, genetic covariance and genetic correlation.
+-   `eigen.use`, the eigen.cut used in computation.
 
 Reading `HDL` results
 -------------------
@@ -65,7 +67,7 @@ output.file=/opt/working/wilson/projects/prj_990_ldsc_enrich/hdl_test/test.out
 Followed by some basic information about the installed version of `HDL`:
 ```
 HDL: High-definition likelihood inference of genetic correlations (HDL)
-Version 1.3.0 (2020-05-05) installed
+Version 1.3.2 (2020-06-06) installed
 Author: Zheng Ning, Xia Shen
 Maintainer: Zheng Ning <zheng.ning@ki.se>
 Tutorial: https://github.com/zhenin/HDL
@@ -76,7 +78,7 @@ In the next section, the proportions of overlap SNPs between GWAS summary statis
 
 
 ``` 
-Analysis starts on Tue May  5 15:26:41 2020
+Analysis starts on Sat Jun  6 22:51:47 2020
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 1.  
 307519 out of 307519 (100%) SNPs in reference panel are available in GWAS 2.  
 ```
@@ -86,9 +88,9 @@ The last section gives the genetic correlation, its standard error, and P-value 
 ``` 
 Heritability of phenotype 1:  0.1609 (0.0076)
 Heritability of phenotype 2:  0.0131 (0.0015)
-Genetic Covariance:  -0.0108 (0.002)
-Genetic Correlation:  -0.2354 (0.0444)
-P:  1.15e-07
+Genetic Covariance:  -0.0101 (0.0019)
+Genetic Correlation:  -0.2206 (0.0413)
+P:  9.01e-08
 ```
 
 Note: Although estimates of heritabilities and genetic covariance are also provided, they should be interpreted with caution. For LDSC, there have been some concerns about the potential bias when estimates these quantities. However, the estimate of genetic correlation is much more robust due to its ratio form. As HDL is a natural extension of LDSC, we suggest focusing the application of HDL on estimating genetic correlations. Please see more details and discussions on this in the HDL paper.
@@ -120,6 +122,6 @@ Comparing to a non-parallel `HDL` run, there are only two changes in syntax:
 data(gwas1.example)
 data(gwas2.example)
 LD.path <- "/Path/to/reference/UKB_array_SVD_eigen90_extraction"
-res.HDL <- HDL.rg(gwas1.example, gwas2.example, LD.path, numCores = 2)
+res.HDL <- HDL.rg.parallel(gwas1.example, gwas2.example, LD.path, numCores = 2)
 res.HDL
 ```
