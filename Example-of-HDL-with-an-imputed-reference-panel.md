@@ -49,13 +49,13 @@ LD.path=/Path/to/reference/UKB_imputed_SVD_eigen99_extraction
 output.file=/Path/to/output/test.Rout
 
 HDL: High-definition likelihood inference of genetic correlations (HDL)
-Version 1.3.0 (2020-05-05) installed
+Version 1.3.2 (2020-06-06) installed
 Author: Zheng Ning, Xia Shen
 Maintainer: Zheng Ning <zheng.ning@ki.se>
 Tutorial: https://github.com/zhenin/HDL
 Use citation("HDL") to know how to cite this work.
 
-Analysis starts on Tue May  5 16:32:04 2020
+Analysis starts on Sat Jun  6 22:28:56 2020 
 1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 1.
 1029876 out of 1029876 (100%) SNPs in reference panel are available in GWAS 2.
 
@@ -63,12 +63,12 @@ Integrating piecewise results
 Continuing computing standard error with jackknife
 
 
-Heritability of phenotype 1:  0.1241 (0.0056)
-Heritability of phenotype 2:  0.01 (0.0011)
-Genetic Covariance:  -0.007 (0.0013)
-Genetic Correlation:  -0.2001 (0.0404)
-P:  7.38e-07
+Heritability of phenotype 1:  0.1241 (0.0056) 
+Heritability of phenotype 2:  0.01 (0.0011) 
+Genetic Covariance:  -0.0067 (0.0013) 
+Genetic Correlation:  -0.1899 (0.0383) 
+P:  6.97e-07
 
-Analysis finished at Tue May  5 16:50:54 2020
+Analysis finished at Sat Jun  6 22:40:45 2020
 The results were saved to /Path/to/output/test.Rout
 ```
