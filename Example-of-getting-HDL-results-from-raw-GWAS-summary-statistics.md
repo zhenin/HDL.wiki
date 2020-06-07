@@ -84,11 +84,11 @@ Integrating piecewise results
 Continuing computing standard error with jackknife
 
 
-Heritability of phenotype 1:  0.1241 (0.0056)
-Heritability of phenotype 2:  0.01 (0.0011)
-Genetic Covariance:  -0.0067 (0.0013)
-Genetic Correlation:  -0.1899 (0.0383)
-P:  6.97e-07
+Heritability of phenotype 1:  0.1241 (0.0054) 
+Heritability of phenotype 2:  0.01 (9e-04) 
+Genetic Covariance:  -0.0067 (0.0011) 
+Genetic Correlation:  -0.1899 (0.0358) 
+P:  1.17e-07 
 
 Analysis finished at Sat Jun  6 23:18:37 2020
 The results were saved to /Path/to/output/test.raw.gwas.Rout
