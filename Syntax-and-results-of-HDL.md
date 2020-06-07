@@ -86,11 +86,11 @@ Analysis starts on Sat Jun  6 22:51:47 2020
 The last section gives the genetic correlation, its standard error, and P-value based on the Wald test. The estimates and standard errors of heritabilities and genetic covariance are also provided.
 
 ``` 
-Heritability of phenotype 1:  0.1609 (0.0076)
-Heritability of phenotype 2:  0.0131 (0.0015)
-Genetic Covariance:  -0.0101 (0.0019)
-Genetic Correlation:  -0.2206 (0.0413)
-P:  9.01e-08
+Heritability of phenotype 1:  0.1609 (0.0075) 
+Heritability of phenotype 2:  0.0131 (0.0012) 
+Genetic Covariance:  -0.0101 (0.0018) 
+Genetic Correlation:  -0.2206 (0.0391) 
+P:  1.70e-08
 ```
 
 Note: Although estimates of heritabilities and genetic covariance are also provided, they should be interpreted with caution. For LDSC, there have been some concerns about the potential bias when estimates these quantities. However, the estimate of genetic correlation is much more robust due to its ratio form. As HDL is a natural extension of LDSC, we suggest focusing the application of HDL on estimating genetic correlations. Please see more details and discussions on this in the HDL paper.
