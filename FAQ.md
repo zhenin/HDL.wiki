@@ -9,7 +9,8 @@
 **A.** The estimated r<sub>g</sub> is a combination of the real r<sub>g</sub> and variation. When the real r<sub>g</sub> is close to the boundary (-1 or 1) and/or variation is large, the estimated r<sub>g</sub> can go beyond the boundary. In r<sub>g</sub> estimation, some common reasons generating large variation are: 
 1) at least one of the h<sup>2</sup> estimates is very low; 
 2) small sample size;
-3) many SNPs in the reference panel are absent in one of the two GWASs.
+3) many SNPs in the reference panel are absent in one of the two GWASs;
+4) there is a severe mismatch between the GWAS population and the population for computing reference panel.
 
 ## 
 
@@ -18,6 +19,6 @@
 **A.** This may due to
 1) the true h<sup>2</sup> is very low; 
 2) small sample size;
-3) many SNPs in the reference panel are absent in one of the two GWASs.
-
+3) many SNPs in the reference panel are absent in one of the two GWASs;
+4) there is a severe mismatch between the GWAS population and the population for computing reference panel.
 
