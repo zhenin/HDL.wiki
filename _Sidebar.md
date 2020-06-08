@@ -14,4 +14,7 @@
 
 ### [Example: Getting HDL results from raw GWAS summary statistics](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics)	
 
+### [FAQ](FAQ)	
+
+
  
