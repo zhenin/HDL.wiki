@@ -2,10 +2,10 @@ The eigenvalues and eigenvectors of LD matrices are essential input of `HDL`. Fo
 
 ## 1,029,876 QCed UK Biobank imputed HapMap3 SNPs 
 
-The size is about 33 GB after extraction. Although it takes more time, using the imputed panel provides more accurate estimates of genetic correlations. Therefore if your GWAS includes most of the HapMap3 SNPs, we recommend the usage of the imputed reference panel. You can download it [here](https://www.dropbox.com/s/9adccfmzxoc4nwb/UKB_imputed_SVD_eigen99_extraction.tar.gz?dl=0). Because the file size is large, in case of unstable internet connection, it is much more reliable to download the file using `wget`:
+The size is about 33 GB after extraction. Although it takes more time, using the imputed panel provides more accurate estimates of genetic correlations. Therefore if your GWAS includes most of the HapMap3 SNPs, we recommend the usage of the imputed reference panel. You can download it [here](https://www.dropbox.com/s/6zgp66s4ox6ubng/UKB_imputed_SVD_eigen99_extraction.tar.gz?dl=0). Because the file size is large, in case of unstable internet connection, it is much more reliable to download the file using `wget`:
 ```
 wget -c -t 1 \
-https://www.dropbox.com/s/9adccfmzxoc4nwb/UKB_imputed_SVD_eigen99_extraction.tar.gz?dl=0 \
+https://www.dropbox.com/s/6zgp66s4ox6ubng/UKB_imputed_SVD_eigen99_extraction.tar.gz?dl=0 \
 --no-check-certificate -O /Your/path/UKB_imputed_SVD_eigen99_extraction.tar.gz
 ```
 If the downloading interrupts or gets stuck for a while, you can rerun the above command to continue downloading. When the file has finished downloading, you can check its MD5 hash to make sure the downloaded file is complete. For different operating systems, this can be done by
@@ -14,7 +14,7 @@ md5sum /Your/path/UKB_imputed_SVD_eigen99_extraction.tar.gz  #Linux
 md5 /Your/path/UKB_imputed_SVD_eigen99_extraction.tar.gz  #Mac
 CertUtil -hashfile \Your\path\UKB_imputed_SVD_eigen99_extraction.tar.gz MD5  #Windows
 ```
-The computation of MD5 may take a few minutes. If the MD5 hash is `f5c50cf3ae2fd522be58e4de5ea8a938`, then the downloaded file is complete. The extraction can be done by
+The computation of MD5 may take a few minutes. If the MD5 hash is `b1ba0081dc0f7cbf626c0e711e88a2e9`, then the downloaded file is complete. The extraction can be done by
 ```
 cd /Your/path/
 tar -xzvf UKB_imputed_SVD_eigen99_extraction.tar.gz
@@ -24,21 +24,21 @@ If you prefer to download single files instead of the whole compressed file, you
 
 ## 769,306 QCed UK Biobank imputed HapMap2 SNPs 
 
-If one of your GWAS includes most of the HapMap 2 SNPs, but many SNPs (more than 1%) in the above HapMap 3 reference panel are absent, then this HapMap2 panel is more proper to be used for HDL. The size is about 7.5 GB after extraction. You can download it [here](https://www.dropbox.com/s/rbfdf4b73oiyy2y/UKB_imputed_hapmap2_SVD_eigen99_extraction.tar.gz?dl=0) or use `wget` by
+If one of your GWAS includes most of the HapMap 2 SNPs, but many SNPs (more than 1%) in the above HapMap 3 reference panel are absent, then this HapMap2 panel is more proper to be used for HDL. The size is about 18 GB after extraction. You can download it [here](https://www.dropbox.com/s/kv5zhgu274wg9z5/UKB_imputed_hapmap2_SVD_eigen99_extraction.tar.gz?dl=0) or use `wget` by
 ```
 wget -c -t 1 \
-https://www.dropbox.com/s/rbfdf4b73oiyy2y/UKB_imputed_hapmap2_SVD_eigen99_extraction.tar.gz?dl=0 \
+https://www.dropbox.com/s/kv5zhgu274wg9z5/UKB_imputed_hapmap2_SVD_eigen99_extraction.tar.gz?dl=0 \
 --no-check-certificate -O /Your/path/UKB_imputed_hapmap2_SVD_eigen99_extraction.tar.gz
 ```
-The MD5 hash should be `df5fff67d0f53f8931da51995ba6a3b0`. After successfully downloading and extraction, you may remove the compressed file.
+The MD5 hash should be `dba426aae48662ff2cb00daa246c2ade`. After successfully downloading and extraction, you may remove the compressed file.
 
 ## 307,519 QCed UK Biobank Axiom Array SNPs
 
-The size is about 7.5 GB after extraction. You can download it [here](https://www.dropbox.com/s/2wlxkuryjl7duye/UKB_array_SVD_eigen90_extraction.tar.gz?dl=0) or use `wget` by
+The size is about 7.5 GB after extraction. You can download it [here](https://www.dropbox.com/s/z11gcw5nkixzd3w/UKB_array_SVD_eigen90_extraction.tar.gz?dl=0) or use `wget` by
 ```
 wget -c -t 1 \
-https://www.dropbox.com/s/2wlxkuryjl7duye/UKB_array_SVD_eigen90_extraction.tar.gz?dl=0 \
+https://www.dropbox.com/s/z11gcw5nkixzd3w/UKB_array_SVD_eigen90_extraction.tar.gz?dl=0 \
 --no-check-certificate -O /Your/path/UKB_array_SVD_eigen90_extraction.tar.gz
 ```
-The MD5 hash should be `c4db7968e6b1b1ae40238148c9cca382`. After successfully downloading and extraction, you may remove the compressed file.
+The MD5 hash should be `ff3fadd7ea08bd29759b6c652618cd1f`. After successfully downloading and extraction, you may remove the compressed file.
 
