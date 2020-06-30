@@ -1,5 +1,7 @@
 The eigenvalues and eigenvectors of LD matrices are essential input of `HDL`. For the European-ancestry population, we have computed these from 335,265 Genomic British individuals in UK Biobank. You can download these pre-computed reference files from the links in this instruction. The details can be found below.
 
+**Clarification: The reference panels with imputed SNPs are based on genotypes in UK Biobank, which were imputed to HRC and UK10K + 1000 Genomes. Therefore the "HapMap SNPs" in HDL paper and software refers to limiting the SNP list to HapMap SNPs, instead of approximating HapMap LD.**
+
 ## 1,029,876 QCed UK Biobank imputed HapMap3 SNPs 
 
 The size is about 33 GB after extraction. Although it takes more time, using the imputed panel provides more accurate estimates of genetic correlations. Therefore if your GWAS includes most of the HapMap3 SNPs, we recommend the usage of the imputed reference panel. You can download it [here](https://www.dropbox.com/s/6zgp66s4ox6ubng/UKB_imputed_SVD_eigen99_extraction.tar.gz?dl=0). Because the file size is large, in case of unstable internet connection, it is much more reliable to download the file using `wget`:
