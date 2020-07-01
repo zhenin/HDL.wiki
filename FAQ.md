@@ -10,6 +10,12 @@
 
 **A.** It largely depends on the traits. For traits with larger signals, such as omics, maybe thousands of individuals are sufficient. However, for complex traits like height and weight, you may need a much larger sample size.  
 
+## 
+
+**Q.** Can `HDL` perform partitioned heritability analysis?
+
+**A.** We are actively working on it. It will be coming soon.  
+
 ## Reference panel
 
 **Q.** How can I compute a reference panel with my own data? 
