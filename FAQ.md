@@ -1,15 +1,8 @@
+## General
+
 **Q.** Are there any slides about `HDL` software?
 
 **A.** Yes! Please find the slides [here](https://www.dropbox.com/sh/5npd4nlwxgi1yf8/AABra8U3KEfZHy3-4XnHS_rAa?dl=0).
-
-##
-
-**Q.** How can I compute a reference panel with my own data? 
-
-**A.** We will add this feature soon (I am busy in preparing my thesis defense currently!). The computation for the reference panel is intensive, which requires hundreds of core hours. There are three key steps:
-1) QC and cutting chromosomes into pieces for parallelization; 
-2) Computing LD between SNPs using `plink`;
-3) Performing eigendecomposition on the LD matrix and taking the leading eigenvalues and correspondent eigenvectors.
 
 ##
 
@@ -17,8 +10,30 @@
 
 **A.** It largely depends on the traits. For traits with larger signals, such as omics, maybe thousands of individuals are sufficient. However, for complex traits like height and weight, you may need a much larger sample size.  
 
+## Reference panel
+
+**Q.** How can I compute a reference panel with my own data? 
+
+**A.** We will add this feature soon (I am busy preparing my thesis defense currently!). The computation for the reference panel is intensive, which requires hundreds of core hours. There are three key steps:
+1) QC and cutting chromosomes into pieces for parallelization; 
+2) Computing LD between SNPs using `plink`;
+3) Performing eigendecomposition on the LD matrix and taking the leading eigenvalues and correspondent eigenvectors.
 
 ##
+
+**Q.** A lot of SNPs in the reference panel are absent in my GWAS. How should I fix this? 
+
+**A.** All the SNPs in the reference panel are carefully QCed common SNPs (MAF > 5%) in European ancestry. Therefore we expect most of them should be available in current GWASs. As a caveat, `HDL` prints a warning when more than 1% SNPs are absent, which is about 10K SNPs for the imputed panel. However, in most cases, it is still safe when the missing rate is less than 2%. We will quantify the potential bias due to missing SNPs and put our results here.
+
+When there are a lot of missing SNPs, one may consider switching to a smaller reference panel, such as the one with HapMap2 SNPs. We are actively searching for better alternatives.
+
+##
+
+**Q.** Can't `HDL` solve the missing SNPs by subsetting the reference LD score matrix?
+
+**A.** We did eigendecomposition on the LD matrices, which makes it difficult to subset. Because a subset of the eigenvector matrix will no longer be a proper eigenvector matrix. 
+
+## r<sub>g</sub> estimation
 
 **Q.** The r<sub>g</sub> is estimated to be above 1 or below -1. What is going on?
 
@@ -28,7 +43,16 @@
 3) many SNPs in the reference panel are absent in one of the two GWASs;
 4) there is a severe mismatch between the GWAS population and the population for computing reference panel.
 
-## 
+## h<sup>2</sup> estimation
+
+**Q.** How do `HDL` h<sup>2</sup> estimations compare to those by `LDSC` or linear mixed model (LMM)?
+
+**A.** As r<sub>g</sub> estimation, h<sup>2</sup> estimated by `HDL` is consistent with `LDSC` results but more accurate. As an example, we extracted LMM estimates of h<sup>2</sup> of 41 continuous traits in UK Biobank from [Gene ATLAS](http://geneatlas.roslin.ed.ac.uk/). The h<sup>2</sup> estimates given by `HDL` and `LDSC` are consistent **(A)**. Nevertheless, the `HDL` estimates are closer to LMM results **(B)** than `LDSC` estimates do **(C)**.
+
+![HDL_LDSC_vs_LMM_ukbb_h2_41traits_2](https://user-images.githubusercontent.com/28891796/86263141-17c39f80-bbc1-11ea-9a04-b3395ac445fc.jpeg)
+
+
+##
 
 **Q.** Why do I get h<sup>2</sup> = 0?
 
@@ -38,3 +62,10 @@
 3) many SNPs in the reference panel are absent in one of the two GWASs;
 4) there is a severe mismatch between the GWAS population and the population for computing reference panel.
 
+##
+
+**Q.** I run multiple `HDL` between one trait and multiple traits. Why do I get different h<sup>2</sup> estimates for that trait?
+
+**A.** This may due to
+1) different SNPs in the reference panel are absent in different GWASs;
+2) different `eigen.cut` was used. Please see [here](https://github.com/zhenin/HDL/wiki/Syntax-and-results-of-HDL) for more details about `eigen.cut`.R users can check `eigen.use` in the output object to find which `eigen.cut` was used.
