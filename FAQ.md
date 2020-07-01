@@ -1,8 +1,8 @@
 ## General
 
-**Q.** Are there any slides about `HDL` software?
+**Q.** Are there any presentations or slides about HDL?
 
-**A.** Yes! Please find the slides [here](https://www.dropbox.com/sh/5npd4nlwxgi1yf8/AABra8U3KEfZHy3-4XnHS_rAa?dl=0).
+**A.** Yes! A short presentation about the main ideas and results of HDL given at EMGM 2020 is available [here](https://www.youtube.com/watch?v=Q2VR1iL4l9o&list=PLnJh2XY-rMTnOdlGMEUgJfoS_Uu9Qcun0&index=6&t=0s) from 37 to 49 minutes. About the `HDL` software, please find the slides [here](https://www.dropbox.com/sh/5npd4nlwxgi1yf8/AABra8U3KEfZHy3-4XnHS_rAa?dl=0).
 
 ##
 
@@ -47,7 +47,7 @@ When there are a lot of missing SNPs, one may consider switching to a smaller re
 
 **Q.** How do `HDL` h<sup>2</sup> estimations compare to those by `LDSC` or linear mixed model (LMM)?
 
-**A.** As r<sub>g</sub> estimation, h<sup>2</sup> estimated by `HDL` is consistent with `LDSC` results but more accurate. As an example, we extracted LMM estimates of h<sup>2</sup> of 41 continuous traits in UK Biobank from [Gene ATLAS](http://geneatlas.roslin.ed.ac.uk/). The h<sup>2</sup> estimates given by `HDL` and `LDSC` are consistent **(A)**. Nevertheless, the `HDL` estimates are closer to LMM results **(B)** than `LDSC` estimates do **(C)**.
+**A.** As r<sub>g</sub> estimation, h<sup>2</sup> estimated by `HDL` is similar with `LDSC` results but more accurate. As an example, we extracted LMM estimates of h<sup>2</sup> of 41 continuous traits in UK Biobank from [Gene ATLAS](http://geneatlas.roslin.ed.ac.uk/). The h<sup>2</sup> estimates given by `HDL` and `LDSC` are similar **(A)**. Nevertheless, the `HDL` estimates are closer to LMM results **(B)** than `LDSC` estimates do **(C)**, suggesting potential underestimated h<sup>2</sup> by LDSC.
 
 ![HDL_LDSC_vs_LMM_ukbb_h2_41traits_2](https://user-images.githubusercontent.com/28891796/86263141-17c39f80-bbc1-11ea-9a04-b3395ac445fc.jpeg)
 
