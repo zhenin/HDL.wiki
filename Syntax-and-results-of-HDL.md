@@ -52,7 +52,7 @@ A list is returned with
 -   `estimates.df`, a detailed matrix includes the estimates and standard errors of heritabilities, genetic covariance and genetic correlation.
 -   `eigen.use`, the eigen.cut used in computation.
 
-Reading `HDL` results
+Reading HDL results
 -------------------
 
 The first section shows specified arguments :
