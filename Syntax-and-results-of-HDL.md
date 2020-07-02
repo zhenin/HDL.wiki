@@ -23,8 +23,8 @@ output.file=/Path/to/output/test.Rout
 There are several arguments you should pass to `HDL.run.R`. **Please note that when you specify arguments, there should not be any space on any side of `=`.**
 
 *   Mandatory arguments
-    +   `gwas1.df`, the path to the file including the GWAS results for trait 1, the extension should be **.rds** or **.txt**;
-    +   `gwas2.df`, the path to the file including the GWAS results for trait 2, the extension should be **.rds** or **.txt**;
+    +   `gwas1.df`, the path to the file including the GWAS results for trait 1. Most of the common file extensions are supported, including `.gz` files. If a GWAS is not successfully loaded, it is recommended to transfer it to **.txt** or **.rds**;
+    +   `gwas2.df`, the path to the file including the GWAS results for trait 2;
     +   `LD.path`, the path to the directory where linkage disequilibrium (LD) information is stored (i.e. where the reference panel located).
 *   Optional arguments
     +   `output.file`, where the log and results should be written. If you do not specify a file, the log will be printed in the console;
@@ -125,3 +125,45 @@ LD.path <- "/Path/to/reference/UKB_array_SVD_eigen90_extraction"
 res.HDL <- HDL.rg.parallel(gwas1.example, gwas2.example, LD.path, numCores = 2)
 res.HDL
 ```
+
+Estimating heritability using `HDL`
+----------------------------------------
+
+#### Command line user
+
+You can run `HDL.run.R` like below with only one GWAS to estimate heritability:
+
+``` 
+Rscript /Path/to/HDL/HDL.run.R \
+gwas.df=/Path/to/gwas1/gwas1.array.example.rds \
+LD.path=/Path/to/reference/UKB_array_SVD_eigen90_extraction \
+output.file=/Path/to/output/test.Rout
+```
+
+The arguments are almost identical to those for estimating genetic correlation. The only difference is the use of `gwas.df` instead of `gwas1.df` and `gwas2.df`. **Please note that when you specify arguments, there should not be any space on any side of `=`.**
+
+*   Mandatory arguments
+    +   `gwas.df`, the path to the file including the GWAS results for the trait. Most of the common file extensions are supported, including `.gz` files. If a GWAS is not successfully loaded, it is recommended to transfer it to **.txt** or **.rds**;
+    +   `LD.path`, the path to the directory where linkage disequilibrium (LD) information is stored (i.e. where the reference panel located).
+*   Optional arguments
+    +   `output.file`, where the log and results should be written. If you do not specify a file, the log will be printed in the console;
+    +   `Nref`, the sample size of the reference sample where LD is computed. If the default UK Biobank reference sample is used, Nref = 336000;
+    +   `eigen.cut`, which eigenvalues and eigenvectors in each LD score matrix should be used for HDL. Users are allowed to specify a numeric value between 0 and 1 for eigen.cut. For example, eigen.cut = 0.99 means using the leading eigenvalues explaining 99 and their correspondent eigenvectors. If the default 'automatic' is used, the eigen.cut gives the most stable heritability estimates will be used.
+
+#### R user
+
+`HDL.h2` is the function to estimate heritability with `HDL`. The arguments for `HDL.h2` are the same as the above arguments for the command-line implementation:
+
+``` r
+data(gwas1.example)
+LD.path <- "/Path/to/reference/UKB_array_SVD_eigen90_extraction"
+res.HDL <- HDL.h2(gwas.df = gwas1.example, LD.path = LD.path)
+res.HDL
+```
+
+A list is returned with
+
+-   `h2`, the estimated heritability.
+-   `h2.se`, the standard error of estimated heritability.
+-   `P`, the Wald test P-value for `h2`.
+-   `eigen.use`, the eigen.cut used in computation.
