@@ -5,7 +5,7 @@ In this document, you will have a glimpse of the syntax and results of `HDL`, as
 Please notice although we use array SNPs as reference panel here, it is recommended to use imputed SNPs as reference panel for more precise estimates (see [Reference panels](Reference-panels)). More real examples and applications can be found in the other pages of [the wiki](Home).
 
 
-Estimating genetic correlation using `HDL`
+Estimating genetic correlation using HDL
 ----------------------------------------
 
 #### Command line user
@@ -95,7 +95,7 @@ P:  1.70e-08
 
 Note: Although estimates of heritabilities and genetic covariance are also provided, they should be interpreted with caution. For LDSC, there have been some concerns about the potential bias when estimates these quantities. However, the estimate of genetic correlation is much more robust due to its ratio form. As HDL is a natural extension of LDSC, we suggest focusing the application of HDL on estimating genetic correlations. Please see more details and discussions on this in the HDL paper.
 
-Using parallel computing to speed up `HDL`
+Using parallel computing to speed up HDL
 ----------------------------------------
 If there are multiple cores available in your machine or server, they can be fully used to greatly speed up `HDL`. We have prepared a function `HDL.rg.parallel` to make parallelism very simple.
 
@@ -126,7 +126,7 @@ res.HDL <- HDL.rg.parallel(gwas1.example, gwas2.example, LD.path, numCores = 2)
 res.HDL
 ```
 
-Estimating heritability using `HDL`
+Estimating heritability using HDL
 ----------------------------------------
 
 #### Command line user
