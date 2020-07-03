@@ -39,6 +39,15 @@ When there are a lot of missing SNPs, one may consider switching to a smaller re
 
 **A.** We did eigendecomposition on the LD matrices, which makes it difficult to subset. Because a subset of the eigenvector matrix will no longer be a proper eigenvector matrix. 
 
+##
+
+**Q.** I work in mainland China. The Dropbox links for reference panels do not work for me. Is there any way I can access the files?
+
+**A.** We have a copy of the reference panels hosted on Baidu Netdisk:
+* [1,029,876 QCed UK Biobank imputed HapMap3 SNPs](https://pan.baidu.com/s/1UXiXvUgmXbMyBf8xLcmTVA). Extraction code: qcwe
+* [769,306 QCed UK Biobank imputed HapMap2 SNPs](https://pan.baidu.com/s/1A_6p0UX0mjZ9IIr2_grNvg). Extraction code: 86fg
+* [307,519 QCed UK Biobank Axiom Array SNPs](https://pan.baidu.com/s/1Gkbkm0Iv2bWGKS7mdUGwNQ). Extraction code: 8wrb
+
 ## r<sub>g</sub> estimation
 
 **Q.** The r<sub>g</sub> is estimated to be above 1 or below -1. What is going on?
