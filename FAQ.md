@@ -29,9 +29,13 @@
 
 **Q.** A lot of SNPs in the reference panel are absent in my GWAS. How should I fix this? 
 
-**A.** All the SNPs in the reference panel are carefully QCed common SNPs (MAF > 5%) in European ancestry. Therefore we expect most of them should be available in current GWASs. As a caveat, `HDL` prints a warning when more than 1% SNPs are absent, which is about 10K SNPs for the imputed panel. However, in most cases, it is still safe when the missing rate is less than 2%. We will quantify the potential bias due to missing SNPs and put our results here.
+**A.** All the SNPs in the reference panel are carefully QCed common SNPs (MAF > 5%) in European ancestry. Therefore we expect most of them should be available in current GWASs. As a caveat, `HDL` prints a warning when more than 1% SNPs are absent, which is about 10K SNPs for the imputed panel. The test statistic in HDL is robust against missing SNPs. When there are many missing SNPs, HDL becomes more conservative, which means it loses some power but will not generate false-positive results. However, if many panel SNPs are absent in the GWAS, the point estimate of genetic correlation can be biased. When there are too many missing SNPs, one may consider switching to a smaller reference panel, such as the one with HapMap2 SNPs.
 
-When there are a lot of missing SNPs, one may consider switching to a smaller reference panel, such as the one with HapMap2 SNPs. We are actively searching for better alternatives.
+The above results are based on simulations using the 435 pairs of traits in the HDL paper. We set three different SNPs missing rates (1%, 2% and 5%) in each GWAS. 10 simulations were performed for each pair of traits and each level of missing rate. The median HDL results across the 10 simulations were taken as representatives. The simulation results were summarized in the figure below, where the x-axis shows the HDL results without missing SNP, and the y-axis shows the HDL results with missing SNPs.
+
+![HDL.missing.SNPs.sim](https://user-images.githubusercontent.com/28891796/86794713-184eb100-c06d-11ea-8715-40a7d2c614f2.png)
+
+
 
 ##
 
