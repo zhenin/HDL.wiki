@@ -31,6 +31,7 @@ There are several arguments you should pass to `HDL.run.R`. **Please note that w
     +   `Nref`, the sample size of the reference sample where LD is computed. If the default UK Biobank reference sample is used, Nref = 335265;
     +   `N0`, the number of individuals included in both cohorts. However, the estimated genetic correlation is usually robust against misspecified N0. If not given, the default value is set to the minimum sample size across all SNPs in cohort 1 and cohort 2.
     +   `eigen.cut`, which eigenvalues and eigenvectors in each LD score matrix should be used for HDL. Users are allowed to specify a numeric value between 0 and 1 for eigen.cut. For example, eigen.cut = 0.99 means using the leading eigenvalues explaining 99 and their correspondent eigenvectors. If the default 'automatic' is used, the eigen.cut gives the most stable heritability estimates will be used.
+    +   `jackknife.df`, logical, FALSE by default. Should the block-jackknife estimates be returned? If setting `jackknife.df=TRUE`, in the command-line version, the block-jackknife estimates will be written to a file named by the combination of `output.file`, and "_jackknife.df.txt".
 
 #### R user
 
@@ -51,6 +52,7 @@ A list is returned with
 -   `P`, the Wald test P-value for `rg`.
 -   `estimates.df`, a detailed matrix includes the estimates and standard errors of heritabilities, genetic covariance and genetic correlation.
 -   `eigen.use`, the eigen.cut used in computation.
+-   `jackknife.df`, only if argument `jackknife.df` is true. A matrix includes the block-jackknife estimates of heritabilities, genetic covariance and genetic correlation.
 
 Reading HDL results
 -------------------
