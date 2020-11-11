@@ -2,7 +2,9 @@
 
 **Q.** Are there any presentations or slides about HDL?
 
-**A.** Yes! A short presentation about the main ideas and results of HDL is available [here](https://www.youtube.com/watch?v=Q2VR1iL4l9o&list=PLnJh2XY-rMTnOdlGMEUgJfoS_Uu9Qcun0&index=6&t=0s) from 37 to 49 minutes. The presentation was given at the European Mathematical Genetics Meeting (EMGM) 2020. 
+**A.** Yes! A short presentation about the main ideas and results of HDL is available [here](https://www.youtube.com/watch?v=Q2VR1iL4l9o&list=PLnJh2XY-rMTnOdlGMEUgJfoS_Uu9Qcun0&index=6&t=0s) from 37 to 49 minutes. The presentation was given at the European Mathematical Genetics Meeting (EMGM) 2020.
+
+A shorter 5-min version is available [here](https://youtu.be/YRwTM4L8EzM). This video was selected to be played on the poster session of the 6th of International Conference of Quantitative Genetics (ICQG6) 2020.  
 
 About the `HDL` software, please find the slides [here](https://www.dropbox.com/sh/5npd4nlwxgi1yf8/AABra8U3KEfZHy3-4XnHS_rAa?dl=0).
 
