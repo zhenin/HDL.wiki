@@ -1,8 +1,8 @@
 The extension of the input data file can be either **.rds** or **.txt**. 
 It should include following columns: `SNP`, SNP ID; `A1`, effect allele; `A2`, reference allele; `N`, sample size; `Z`, z-score; 
 If `Z` is not available, alternatively, you may provide: `b`, estimate of marginal effect in GWAS; and `se`, 
-standard error of the estimates of marginal effects in GWAS. 
-The summary statistics should look like this (`b` and `se` can be absent since `Z` is available):
+standard error of the estimates of marginal effects in GWAS. If the GWAS is based on logistic regression, `b` should be the logarithm of OR (odds ratio) and `se` is the standard error of log(OR).
+The summary statistics should look like this (`b` and `se` can be absent in this example since `Z` is available):
 
 <!-- -->
 
