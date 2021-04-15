@@ -24,7 +24,7 @@ About the `HDL` software, please find the slides [here](https://www.dropbox.com/
 
 **Q.** How can I compute a reference panel with my own data? 
 
-**A.** We will add this feature soon (I am busy preparing my thesis defense currently!). The computation for the reference panel is intensive, which requires hundreds of core hours. There are three key steps:
+**A.** [Here](Build-a-reference-panel) is the pipeline for reference panel building. There are three key steps:
 1) QC and cutting chromosomes into pieces for parallelization; 
 2) Computing LD between SNPs using `plink`;
 3) Performing eigendecomposition on the LD matrix and taking the leading eigenvalues and correspondent eigenvectors.
