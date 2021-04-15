@@ -42,7 +42,7 @@ Plink files of the demo example are generated from the data of [1000 Genomes Pro
 bash build_ld_ref/run_demo.sh
 ```
 
-### 1. Split chromosomes
+### Step 1. Split chromosomes
 
 **CAUTION** : 
 
@@ -55,7 +55,7 @@ Rscript build_ld_ref/1_split_chroms.R <ld_ref_path/ld_ref_name> <ALL_SNPS.bim> -
 
 `--min` and `--max` options control the range of average number of variants in a segment.
 
-### 2. Calculate LD
+### Step 2. Calculate LD
 
 Prepare plink data: `bfile.bed + bfile.bim + bfile.fam`.
 
@@ -83,7 +83,7 @@ bash build_ld_ref/1_cal_ld.sh <path/to/bfile> <ld_ref_path/ld_ref_name> | parall
 bash build_ld_ref/1_cal_ld.sh <path/to/bfile> <ld_ref_path/ld_ref_name> > jobs.sh
 ```
 
-### 3. Build LD reference
+### Step 3. Build LD reference
 
 ```bash
 bash build_ld_ref/2_build_ld_ref.sh <ld_ref_path/ld_ref_name> | bash
