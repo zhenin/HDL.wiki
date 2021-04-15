@@ -2,6 +2,8 @@
 
 ### [Installation and update](Installation-and-update)
 
+### [Build a reference panel](Build-a-reference-panel)
+
 ### [Reference panels](Reference-panels) 
 
 ### [Format of summary statistics](Format-of-summary-statistics) 
