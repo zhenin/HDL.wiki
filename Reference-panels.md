@@ -1,3 +1,5 @@
+**This page introduces our pre-computed reference panels for the European-ancestry population. If you would like to compute your own reference panel, please read section [Build a reference panel](Build-a-reference-panel).**
+
 The eigenvalues and eigenvectors of LD matrices are essential input of `HDL`. For the European-ancestry population, we have computed these from 335,265 Genomic British individuals in UK Biobank. You can download these pre-computed reference files from the links in this instruction. The details can be found below.
 
 **Clarification: The reference panels with imputed SNPs are based on genotypes in UK Biobank, which were imputed to HRC and UK10K + 1000 Genomes. Therefore the "HapMap SNPs" in HDL paper and software refers to limiting the SNP list to HapMap SNPs, instead of approximating HapMap LD.**
