@@ -92,3 +92,42 @@ The above results are based on simulations using the 435 pairs of traits in the 
 **A.** This may due to
 1) different SNPs in the reference panel are absent in different GWASs;
 2) different `eigen.cut` was used. Please see [here](https://github.com/zhenin/HDL/wiki/Syntax-and-results-of-HDL) for more details about `eigen.cut`.R users can check `eigen.use` in the output object to find which `eigen.cut` was used.
+
+##
+
+**Q.** Why does the `- h2*lam/Nref` term appear in `llfun` function?
+
+**A.** This is something we were not clear in the supplementary part in the HDL paper. Please see the explanation below.
+
+Given the reference population with size $N_{ref}$, we have
+
+```math
+\sum_{k=1}^M \operatorname{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \approx \frac{M}{N_{ref}} r_{jj'}
+```
+
+based on the **Eq. (5)** from the [supplementary notes](https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-020-0653-y/MediaObjects/41588_2020_653_MOESM1_ESM.pdf) of HDL paper.
+
+In practice, we can approximate element $l_{jj'}$ in $\symbf{L}$ matrix as following:
+
+```math
+\begin{aligned}
+l_{jj'} &= \sum_{k=1}^M r_{jk}r_{kj'} = \sum_{k=1}^M \left[\operatorname{E}[\hat{r}_{jk}]\operatorname{E}[\hat{r}_{j'k}]\right] \\
+
+&= \sum_{k=1}^M\left[\operatorname{E}[\hat{r}_{jk}\hat{r}_{j'k}] - \operatorname{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}]\right] \\
+
+&= \operatorname{E}\left[ \sum_{k=1}^M[\hat{r}_{jk} \hat{r}_{j'k}] \right] - \sum_{k=1}^M \operatorname{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \\
+
+& \approx r_j'r_{j'} - \frac{M}{N_{ref}}r_{jj'}
+\end{aligned}
+```
+
+Therefore, the $\symbf{\Sigma}$ matrix in HDL model becomes
+
+```math
+\begin{aligned}
+\symbf{\Sigma} &= \frac{Nh^2}{M}\symbf{L} + \symbf{R} \\
+&=\frac{Nh^2}{M}\symbf{R}'\symbf{R} {\color{red} -\frac{Nh^2}{N_{ref}}\symbf{R}} + \symbf{R}\\
+\end{aligned}
+```
+
+in which the ${\color{red} -\frac{Nh^2}{N_{ref}}\symbf{R}}$ corresponds to the `- h2*lam/Nref` term in the `llfun` function.
