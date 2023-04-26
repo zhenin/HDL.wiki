@@ -126,8 +126,8 @@ Therefore, the $\symbf{\Sigma}$ matrix in HDL model becomes
 ```math
 \begin{aligned}
 \symbf{\Sigma} &= \frac{Nh^2}{M}\symbf{L} + \symbf{R} \\
-&=\frac{Nh^2}{M}\symbf{R}'\symbf{R} {\color{red} -\frac{Nh^2}{N_{ref}}\symbf{R}} + \symbf{R}\\
+&=\frac{Nh^2}{M}\symbf{R}'\symbf{R} {\color{red} -\frac{Mh^2}{N_{ref}}\symbf{R}} + \symbf{R}\\
 \end{aligned}
 ```
 
-in which the ${\color{red} -\frac{Nh^2}{N_{ref}}\symbf{R}}$ corresponds to the `- h2*lam/Nref` term in the `llfun` function.
+in which the ${\color{red} -\frac{Mh^2}{N_{ref}}\symbf{R}}$ corresponds to the `- h2*lam/Nref` term in the `llfun` function.
