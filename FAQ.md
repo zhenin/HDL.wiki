@@ -95,20 +95,15 @@ The above results are based on simulations using the 435 pairs of traits in the 
 
 ##
 
-**Q.** Why does the `- h2*lam/Nref` term appear in `llfun` function?
+**Q.** Why does the `- h2*lam/Nref` term appear in `llfun` function but not in the Supplementary Information of HDL paper?
 
-**A.** This is something we were not clear in the supplementary part in the HDL paper. Please see the explanation below.
+**A.** This is something we developed after the published Supplementary Information of the HDL paper. As `Nref` is normally a large quantity, it is, in theory, negligible. The detailed derivation is given below.
 
 Given the reference population with size $N_{ref}$, we have
-
 ```math
-\sum_{k=1}^M \operatorname{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \approx \frac{M}{N_{ref}} r_{jj'}
+\sum_{k=1}^M \operatorname{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \approx \frac{M}{N_{ref}} r_{jj'},
 ```
-
-based on the **Eq. (5)** from the [supplementary notes](https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-020-0653-y/MediaObjects/41588_2020_653_MOESM1_ESM.pdf) of HDL paper.
-
-In practice, we can approximate element $l_{jj'}$ in $\symbf{L}$ matrix as following:
-
+based on **Eq. (5)** of the [Supplementary Notes](https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-020-0653-y/MediaObjects/41588_2020_653_MOESM1_ESM.pdf) of the HDL paper. In practice, we can approximate the element $l_{jj'}$ in the $\symbf{L}$ matrix as follows:
 ```math
 \begin{aligned}
 l_{jj'} &= \sum_{k=1}^M r_{jk}r_{kj'} = \sum_{k=1}^M \left[\operatorname{E}[\hat{r}_{jk}]\operatorname{E}[\hat{r}_{j'k}]\right] \\
@@ -117,17 +112,16 @@ l_{jj'} &= \sum_{k=1}^M r_{jk}r_{kj'} = \sum_{k=1}^M \left[\operatorname{E}[\hat
 
 &= \operatorname{E}\left[ \sum_{k=1}^M[\hat{r}_{jk} \hat{r}_{j'k}] \right] - \sum_{k=1}^M \operatorname{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \\
 
-& \approx r_j'r_{j'} - \frac{M}{N_{ref}}r_{jj'}
+& \approx r_j'r_{j'} - \frac{M}{N_{ref}}r_{jj'}.
 \end{aligned}
 ```
-
-Therefore, the $\symbf{\Sigma}$ matrix in HDL model becomes
-
+Therefore, the $\symbf{\Sigma}$ matrix in the HDL model becomes
 ```math
 \begin{aligned}
 \symbf{\Sigma} &= \frac{Nh^2}{M}\symbf{L} + \symbf{R} \\
 &=\frac{Nh^2}{M}\symbf{R}'\symbf{R} {\color{red} -\frac{Mh^2}{N_{ref}}\symbf{R}} + \symbf{R}\\
 \end{aligned}
 ```
+where ${\color{red} -\frac{Mh^2}{N_{ref}}\symbf{R}}$ corresponds to the `- h2*lam/Nref` term in the currently implemented `llfun` function.
 
-in which the ${\color{red} -\frac{Mh^2}{N_{ref}}\symbf{R}}$ corresponds to the `- h2*lam/Nref` term in the `llfun` function.
+Although this additional term seems to be negligible, we did find that the inclusion of this term could result in even better efficiency for the estimation of e.g., the genetic correlation parameter.
