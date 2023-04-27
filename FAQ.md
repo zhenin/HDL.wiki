@@ -101,16 +101,16 @@ The above results are based on simulations using the 435 pairs of traits in the 
 
 Given the reference population with size $N_{ref}$, we have
 ```math
-\sum_{k=1}^M \operatorname{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \approx \frac{M}{N_{ref}} r_{jj'},
+\sum_{k=1}^M \mathrm{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \approx \frac{M}{N_{ref}} r_{jj'},
 ```
 based on **Eq. (5)** of the [Supplementary Notes](https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-020-0653-y/MediaObjects/41588_2020_653_MOESM1_ESM.pdf) of the HDL paper. In practice, we can approximate the element $l_{jj'}$ in the $\symbf{L}$ matrix as follows:
 ```math
 \begin{aligned}
-l_{jj'} &= \sum_{k=1}^M r_{jk}r_{kj'} = \sum_{k=1}^M \left[\operatorname{E}[\hat{r}_{jk}]\operatorname{E}[\hat{r}_{j'k}]\right] \\
+l_{jj'} &= \sum_{k=1}^M r_{jk}r_{kj'} = \sum_{k=1}^M \left[\mathrm{E}[\hat{r}_{jk}]\mathrm{E}[\hat{r}_{j'k}]\right] \\
 
-&= \sum_{k=1}^M\left[\operatorname{E}[\hat{r}_{jk}\hat{r}_{j'k}] - \operatorname{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}]\right] \\
+&= \sum_{k=1}^M\left[\mathrm{E}[\hat{r}_{jk}\hat{r}_{j'k}] - \mathrm{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}]\right] \\
 
-&= \operatorname{E}\left[ \sum_{k=1}^M[\hat{r}_{jk} \hat{r}_{j'k}] \right] - \sum_{k=1}^M \operatorname{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \\
+&= \mathrm{E}\left[ \sum_{k=1}^M[\hat{r}_{jk} \hat{r}_{j'k}] \right] - \sum_{k=1}^M \mathrm{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \\
 
 & \approx r_j'r_{j'} - \frac{M}{N_{ref}}r_{jj'}.
 \end{aligned}
