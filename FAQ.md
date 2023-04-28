@@ -112,16 +112,16 @@ l_{jj'} &= \sum_{k=1}^M r_{jk}r_{kj'} = \sum_{k=1}^M \left[\mathrm{E}[\hat{r}_{j
 
 &= \mathrm{E}\left[ \sum_{k=1}^M[\hat{r}_{jk} \hat{r}_{j'k}] \right] - \sum_{k=1}^M \mathrm{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}] \\
 
-& \approx r_j'r_{j'} - \frac{M}{N_{ref}}r_{jj'}.
+& \approx \hat{l}_{jj'} - \frac{M}{N_{ref}}r_{jj'}.
 \end{aligned}
 ```
 Therefore, the $\symbf{\Sigma}$ matrix in the HDL model becomes
 ```math
 \begin{aligned}
 \symbf{\Sigma} &= \frac{Nh^2}{M}\symbf{L} + \symbf{R} \\
-&=\frac{Nh^2}{M}\symbf{R}'\symbf{R} {\color{red} -\frac{Mh^2}{N_{ref}}\symbf{R}} + \symbf{R}\\
+&=\frac{Nh^2}{M}\symbf{R}'\symbf{R} {\color{red} -\frac{Nh^2}{N_{ref}}\symbf{R}} + \symbf{R}\\
 \end{aligned}
 ```
-where ${\color{red} -\frac{Mh^2}{N_{ref}}\symbf{R}}$ corresponds to the `- h2*lam/Nref` term in the currently implemented `llfun` function.
+where ${\color{red} -\frac{Nh^2}{N_{ref}}\symbf{R}}$ corresponds to the `- h2*lam/Nref` term in the currently implemented `llfun` function.
 
 Although this additional term seems to be negligible, we did find that the inclusion of this term could result in even better efficiency for the estimation of e.g., the genetic correlation parameter.
