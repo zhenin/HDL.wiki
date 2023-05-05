@@ -106,7 +106,7 @@ Given the reference population with size $N_{ref}$, we have
 based on **Eq. (5)** of the [Supplementary Notes](https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-020-0653-y/MediaObjects/41588_2020_653_MOESM1_ESM.pdf) of the HDL paper. In practice, we can approximate the element $l_{jj'}$ in the $\symbf{L}$ matrix as follows:
 ```math
 \begin{aligned}
-l_{jj'} &= \sum_{k=1}^M r_{jk}r_{kj'} = \sum_{k=1}^M \left[\mathrm{E}[\hat{r}_{jk}]\mathrm{E}[\hat{r}_{j'k}]\right] \\
+l_{jj'} &= \sum_{k=1}^M r_{jk}r_{j'k} = \sum_{k=1}^M \left[\mathrm{E}[\hat{r}_{jk}]\mathrm{E}[\hat{r}_{j'k}]\right] \\
 
 &= \sum_{k=1}^M\left[\mathrm{E}[\hat{r}_{jk}\hat{r}_{j'k}] - \mathrm{Cov}[\hat{r}_{jk}, \hat{r}_{j'k}]\right] \\
 
