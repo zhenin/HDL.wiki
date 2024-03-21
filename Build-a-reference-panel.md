@@ -4,7 +4,7 @@ OS
 
  `Linux` or `OSX`
 
-Dowload the repository
+Download the repository
 
 ```bash
 git clone https://github.com/zhenin/HDL.git
@@ -46,7 +46,7 @@ bash build_ld_ref/run_demo.sh
 
 **CAUTION** : 
 
-* `.bim` files of **ALL** chromsomes, of the LD reference panel, must be merged (`cat`) into a **SINGLE** `.bim` file.
+* `.bim` files of **ALL** chromosomes, of the LD reference panel, must be merged (`cat`) into a **SINGLE** `.bim` file.
 * Variant identifiers (rsids) in the `.bim` file **MUST BE UNIQUE**.
 
 ```bash
@@ -65,19 +65,19 @@ bash build_ld_ref/2_cal_ld.sh <path/to/bfile> <ld_ref_path/ld_ref_name> [bandwid
 
 Optional arguments:
 
-`bandwidth`: bandwith (number of SNPs) for LD calculation, default=`500`.
+`bandwidth`: bandwidth (number of SNPs) for LD calculation, default=`500`.
 
 `ld_window`: window size (kb) for LD calculation, default=`1000000` (whole segment).
 
-`chroms`: selected chromosomes, separated by comma (`,`) , default=`1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22`.
+`chroms`: selected chromosomes, separated by comma (`,`), default=`1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22`.
 
-* Or run parallely using `parallel` command
+* Or run parallelly using `parallel` command
 
 ```bash
 bash build_ld_ref/2_cal_ld.sh <path/to/bfile> <ld_ref_path/ld_ref_name> | parallel -j n_cores
 ```
 
-* Or run parallely by saving commands to a file, then spliting & submiting it to your server cluster **accordingly**
+* Or run parallelly by saving commands to a file, then splitting & submitting it to your server cluster **accordingly**
 
 ```bash
 bash build_ld_ref/2_cal_ld.sh <path/to/bfile> <ld_ref_path/ld_ref_name> > jobs.sh
