@@ -9,3 +9,5 @@ Once you have the proper reference panel, you can continue to the real examples 
 After trying on the examples, you (together with `HDL`) should be ready to be exposed to a more real and messy world. At the end of this tutorial, you will see a [step-by-step instruction](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics) from downloading the raw UK Biobank GWAS results to getting the final `HDL` results. 
 
 If you would like to compute your own reference panel, please read section [Build a reference panel](Build-a-reference-panel).
+
+For local genetic correlation analysis, please refer to the section [HDL‐L for local genetic correlation analysis](Example-of-HDL‐L-for-local-genetic-correlation-analysis).
