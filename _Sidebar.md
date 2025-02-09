@@ -14,7 +14,9 @@
 
 ### [Example: HDL with an imputed reference panel](Example-of-HDL-with-an-imputed-reference-panel)
 
-### [Example: Getting HDL results from raw GWAS summary statistics](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics)	
+### [Example: Getting HDL results from raw GWAS summary statistics](Example-of-getting-HDL-results-from-raw-GWAS-summary-statistics)
+
+### [Example: HDL‐L for local genetic correlation analysis](Example-of-HDL‐L-for-local-genetic-correlation-analysis)
 
 ### [FAQ](FAQ)	
 
