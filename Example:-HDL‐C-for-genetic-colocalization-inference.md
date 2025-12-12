@@ -1,0 +1,185 @@
+## Introduction
+
+HDL-C is a likelihood-based framework for genetic colocalization analysis that extends the high-definition likelihood local genetic correlation method [[HDL-L](https://www.nature.com/articles/s41588-025-02123-3)](https://www.nature.com/articles/s41588-025-02123-3). HDL-C performs inference on whether two traits share sufficiently strong local genetic effects to warrant evidence of colocalization. 
+
+Unlike traditional Bayesian colocalization approaches that rely on restrictive assumptions (e.g., a single causal variant per trait), HDL-C leverages the multivariate Gaussian structure of GWAS z-scores under high-dimensional LD and formulates a constrained likelihood ratio test to evaluate whether the local genetic correlation exceeds a biologically meaningful threshold.
+
+## System Requirements
+
+HDL-C requires only a standard computer with enough RAM to support the in-memory operations.
+
+### Software requirements
+
+**OS Requirements**
+This package is supported for macOS and Linux. 
+
+**R Requirements**
+R Dependencies: 
+
+```R
+dplyr
+data.table
+tidyverse
+```
+
+## Tutorial
+
+Here, we provide a step-by-step tutorial for HDL-C and a real data example at the end. Before you begin your analysis, ensure that you have the necessary resources downloaded, so you need to download the reference panel and LD at first: 
+
+### Step 1: Reference panel and local region definition
+
+We have already prepared the pre-computed reference panel and LD for each protein in UKB-PPP. You can download it from [[Zenodo](https://zenodo.org/records/14209926)](https://zenodo.org/records/14209926). 
+
+In [[Zenodo](https://zenodo.org/records/14209926)](https://zenodo.org/records/14209926) or [[Github](https://github.com/YuyingLi-X/HDL-C)](https://github.com/YuyingLi-X/HDL-C), it also includes all the datasets and analysis scripts required to reproduce Figure 1–3, Figure 4A, and Supplementary Figures S1–S4 from the manuscript “High-definition likelihood inference of colocalization reveals protein biomarkers for human complex diseases.”
+The “prolist.rda” file includes all protein names and chromosome annotations.
+
+All data files are released under the CC0 1.0 Universal license to support full reproducibility and reuse.
+
+In the "LD.path", it includes LD files, eigenvectors, and eigen matrices for all local regions, ending with "_LDSVD.rda"
+
+In the "bim.path", it includes bim files for local regions, which helps to clean the summary statistics data and check if there are multiallelic or duplicated SNPs
+
+If you want to build a reference panel for your predefined loci, you can use compute_ld_eigen.R
+
+### Step 2: The format of summary statistics
+
+To analyze your data using HDL-L, it is crucial to format your summary statistics correctly. Below are the required columns that your input data file must include:
+
+- `SNP`: SNP ID  
+- `A1`: Effect allele  
+- `A2`: Reference allele  
+- `N`: Sample size  
+- `Z`: Z-score  
+
+If `Z` is not available, alternatively, you may provide:  
+
+- `b`: Estimate of marginal effect in GWAS  
+- `se`: Standard error of the estimates of marginal effects in GWAS  
+
+If the GWAS is based on logistic regression, `b` should be the logarithm of OR (odds ratio), and `se` is the standard error of log(OR). 
+
+The summary statistics should look like (b and se can be absent in this example since Z is available):
+
+```R
+##          SNP A1 A2      N        b       se      Z
+## 1  rs3131962  G  A 205475 0.001004 0.004590 0.2187
+## 2 rs12562034  A  G 205475 0.005382 0.005011 1.0740
+## 3 rs11240779  A  G 205475 0.002259 0.003691 0.6119
+## 4 rs57181708  G  A 205475 0.005401 0.005114 1.0562
+## 5  rs4422948  G  A 205475 0.005368 0.003604 1.4893
+## 6  rs4970383  A  C 205475 0.004685 0.003582 1.3080
+```
+
+You can use `HDL.data.wrangling.R` in HDL git repository to do data wrangling for data from [[the Neale Lab round 2 GWAS of UK Biobank](https://docs.google.com/spreadsheets/d/1kvPoupSzsSFBNSztMzl04xMoSC3Kcx3CrjVf4yBmESU/edit?ts=5b5f17db#gid=227859291)](https://docs.google.com/spreadsheets/d/1kvPoupSzsSFBNSztMzl04xMoSC3Kcx3CrjVf4yBmESU/edit?ts=5b5f17db#gid=227859291) 
+
+You can follow the [[instruction](https://github.com/zhenin/HDL/wiki/Format-of-summary-statistics)](https://github.com/zhenin/HDL/wiki/Format-of-summary-statistics) to format raw GWAS summary statistics into HDL and HDL-C input.
+
+For example 
+
+```R
+system("Rscript /Path/to/HDL.data.wrangling.R gwas.file=/Path/to/I25.gwas.imputed_v3.male.tsv.bgz LD.path=/Path/to/UKB_imputed_SVD_eigen99_extraction GWAS.type=UKB.Neale output.file=/Path/to/output/file/I25 log.file=/Path/to/output")
+
+```
+
+### Step 3: Running HDL.C
+
+**For one protein**
+
+```r
+# Load required libraries
+library(HDL)
+library(dplyr)
+library(data.table)
+
+# Load example data in the package
+data(gwas1.HDLC.example)  # For "Protein CELSR2"
+data(gwas2.HDLC.example)  # For "Trait B"
+
+# Paths to the LD reference and bim files
+LD.path  <- "/Path/to/LD/LD.path/"
+bim.path <- "/Path/to/bim/bim.path/"
+chr = 1
+proname = "CELSR2"
+res <- HDL.C(
+  gwas1      = gwas1.df,     # Replace with your loaded data
+  gwas2      = gwas2.df,     # Replace with your loaded data
+  Trait1name = "CELSR2",
+  Trait2name = "I25",
+  LD.path    = LD.path,
+  bim.path   = bim.path,
+  chr        = chr,
+  proname      = proname,
+  N0          = 0, # The default value is 0
+  r0 = 0.5 # The default value is 0.5
+)
+print(res)
+```
+
+
+The HDL.C function takes several arguments as outlined below:
+
+1. **gwas1.df**
+   The first formatted summary statistics data. The input data frame should include the following columns: 
+
+- `SNP`: SNP ID
+- `A1`: Effect allele
+- `A2`: Reference allele
+- `N`: Sample size
+- `Z`: Z-score
+  Alternatively, if `Z` is not provided, you may include:
+- `b`: Estimate of marginal effect in GWAS
+- `se`: Standard error of the estimates of marginal effects in GWAS.
+
+2. **gwas2.df**
+   For the second formatted summary statistics data, the columns should be the same as `gwas1.df`.
+
+3. **Trait1name**
+   The trait name for **gwas1.df**.
+
+4. **Trait2name**
+   The trait name for **gwas2.df**.
+
+5. **LD.path**
+   Path to the directory where the decompressed LD.path.zip file is stored.
+
+6. **bim.path**
+   Path to the directory where the decompressed bim.path.zip file is stored.
+
+7. **Nref**
+   Sample size of the reference sample where LD is computed. If the default UK Biobank reference sample is used, Nref = 335272.
+
+8. **N0**
+   Number of individuals included in both cohorts. The default value is 0.
+
+9. **output.file**
+   Location where the log and results should be written. If you do not specify a file, the log will be printed on the console. The default is NULL.
+
+10. **eigen.cut**
+    Specifies which eigenvalues and eigenvectors in each LD score matrix should be used for HDL. The default value is 0.99. Users are allowed to specify a numeric value between 0 and 1 for eigen.cut.
+
+11. **intercept.output**
+    Logical, `FALSE` by default. Determines whether the intercept terms are included in the result `estimates.df` or not.
+
+12. **fill.missing.N**
+    If `NULL` (default), SNPs with missing `N` are removed. You can specify "median", "min", or "max" so that the missing `N` will be filled accordingly. For example, "median" means the missing `N` are filled with the median `N` of the SNPs with available `N`.
+
+13. **lim**
+    Tolerance limitation, default `lim = exp(-18)`.
+
+14. **chr**
+    The chromosome to which the region belongs.
+
+15. **proname**
+    The protein's name. 
+
+16. **r0**
+    A predefined genetic correlation threshold used to declare local colocalization. The default value is 0.5
+
+
+## Citation
+
+If you use the HDL-C software, please cite:
+
+- Li Y, Zhai R, Yang Z, Li T, Pawitan Y, Shen X (2025). High-definition likelihood inference of colocalization reveals protein biomarkers for human complex diseases
+- Li, Y., Pawitan, Y. & Shen, X. An enhanced framework for local genetic correlation analysis. Nat Genet 57, 1053–1058 (2025). https://doi.org/10.1038/s41588-025-02123-3
+- Ning, Z., Pawitan, Y. & Shen, X. *High-definition likelihood inference of genetic correlations across human complex traits*. Nat Genet (2020).
