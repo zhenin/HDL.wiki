@@ -18,7 +18,7 @@
 
 ### [Example: HDL‐L for local genetic correlation analysis](Example-of-HDL‐L-for-local-genetic-correlation-analysis)
 
-### [Example: HDL‐C for genetic colocalization inference](Example-HDL‐C-for-genetic-colocalization-inference)
+### [Example: HDL‐C for genetic colocalization inference](Example-of-HDL‐C-for-genetic-colocalization-inference)
 
 ### [FAQ](FAQ)	
 
