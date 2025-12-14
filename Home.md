@@ -11,3 +11,5 @@ After trying on the examples, you (together with `HDL`) should be ready to be ex
 If you would like to compute your own reference panel, please read section [Build a reference panel](Build-a-reference-panel).
 
 For local genetic correlation analysis, please refer to the section [HDL‐L for local genetic correlation analysis](Example-of-HDL‐L-for-local-genetic-correlation-analysis).
+
+For region colocalization analysis, please refer to the section [HDL‐C for genetic colocalization inference](Example-of-HDL‐C-for-genetic-colocalization-inference).
