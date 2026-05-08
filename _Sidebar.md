@@ -20,7 +20,7 @@
 
 ### [Example: HDL‐C for genetic colocalization inference](Example-of-HDL‐C-for-genetic-colocalization-inference)
 
-### [Two‐by‐two-genetic-correlation-(2×2r)-analysis](Two‐by‐two-genetic-correlation-(2×2r)-analysis)
+### [Two-by-two genetic correlation (2×2r) analysis](Two‐by‐two-genetic-correlation-(2×2r)-analysis)
 
 ### [FAQ](FAQ)	
 
