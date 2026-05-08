@@ -1,306 +1,114 @@
-Two-by-two genetic correlation (2×2r) extends traditional genetic correlation analysis to **two samples and two traits simultaneously**.
-
-Given GWAS summary statistics for two traits measured in two samples, 2×2r estimates a **quartet of genetic correlations**:
-
-```
-r_G^{11}   r_G^{12}
-r_G^{21}   r_G^{22}
-```
-
-where
-
-- **$r_G^{11}$** : genetic correlation between $b_{X1}$ and $b_{Y1}$
-- **$r_G^{22}$** : genetic correlation between $b_{X2}$ and $b_{Y2}$
-- **$r_G^{12}$** : genetic correlation between $b_{X1}$ and $b_{Y2}$
-- **$r_G^{21}$** : genetic correlation between $b_{Y1}$ and $b_{X2}$
-
-Here $b_{X1}, b_{Y1}, b_{X2}, b_{Y2}$ denote the vectors of SNP effect estimates derived from GWAS summary statistics.
-
-This 2×2 correlation structure can reveal **asymmetric genetic architectures**, which may arise from directional genetic effects or sample-specific heterogeneity.
+2×2r extends HDL genetic correlation analysis to **two traits × two samples**, estimating six pairwise genetic correlations and testing for cross-sample asymmetry to infer causal direction.
 
 ---
 
-# Required input files
+## Quick start
 
-2×2r analysis requires GWAS summary statistics for **two traits in two samples**, together with an LD reference panel.
+A built-in demo (BMI × asthma-diagnosed, UKB males vs females) runs with a single command:
 
-## GWAS summary statistics
-
-Four GWAS summary statistics files are required:
-
-```
-traitX_sample1.sumstats.gz
-traitY_sample1.sumstats.gz
-traitX_sample2.sumstats.gz
-traitY_sample2.sumstats.gz
+```bash
+Rscript HDL.2x2r.run.R \
+  LD.path=/path/to/UKB_imputed_SVD_eigen99_extraction \
+  output.file=HDL.2x2r_BMI_Asthma6152_result.txt
 ```
 
-These correspond to the effect vectors
+> Download the LD reference panel: [Reference panels](https://github.com/zhenin/HDL/wiki/Reference-panels)
+
+Expected output (positive control — significant asymmetry, BMI → asthma):
 
 ```
-b_{X1}, b_{Y1}, b_{X2}, b_{Y2}
-```
+  rG             Estimate       SE            P
+  r_G^{11}         0.085      0.017      7.4e-07
+  r_G^{22}         0.228      0.027      5.7e-17
+  r_G^{12}         0.101      0.029      4.8e-04
+  r_G^{21}         0.132      0.028      2.1e-06
+  r_G^X            0.906      0.024     <2e-16
+  r_G^Y            0.870      0.041     <2e-16
 
-Each summary statistics file should contain the following fields:
-
-```
-SNP
-A1
-A2
-beta
-se
-p
-N
-```
-
-The format is the same as that used for standard HDL genetic correlation analysis.
-
----
-
-## LD reference panel
-
-An LD reference panel is required to account for linkage disequilibrium between SNPs.
-
-Example reference files:
-
-```
-LD reference matrix
-SNP list
-```
-
-These are identical to those used in the standard HDL pipeline.
-
----
-
-## Sample size information
-
-Sample sizes for each GWAS are required:
-
-```
-N_{X1}
-N_{Y1}
-N_{X2}
-N_{Y2}
-```
-
-where
-
-- **$N_{X1}$** : sample size for trait $X$ in sample 1
-- **$N_{Y1}$** : sample size for trait $Y$ in sample 1
-- **$N_{X2}$** : sample size for trait $X$ in sample 2
-- **$N_{Y2}$** : sample size for trait $Y$ in sample 2
-
----
-
-# Running 2×2r analysis
-
-Example command:
-
-```
-Rscript HDL.2x2r.R \
-  --gwasX1 traitX_sample1.sumstats.gz \
-  --gwasY1 traitY_sample1.sumstats.gz \
-  --gwasX2 traitX_sample2.sumstats.gz \
-  --gwasY2 traitY_sample2.sumstats.gz \
-  --ld LD_reference \
-  --out 2x2r_results
-```
-
-Arguments:
-
-```
---gwasX1   GWAS summary statistics for trait X in sample 1
---gwasY1   GWAS summary statistics for trait Y in sample 1
---gwasX2   GWAS summary statistics for trait X in sample 2
---gwasY2   GWAS summary statistics for trait Y in sample 2
---ld       LD reference panel
---out      output prefix
+Asymmetry: Delta = -0.031, SE = 0.040, z = -0.775, P = 5.2e-03
+Causal direction: X->Y  (BMI -> asthma)
 ```
 
 ---
 
-# Output files
+## Method overview
 
-The main output file:
+Given GWAS summary statistics for traits X and Y in two independent samples (s1, s2), 2×2r estimates:
 
-```
-2x2r_results.txt
-```
+| Symbol | Pair | Sample overlap |
+|---|---|---|
+| $r_G^{11}$ | X(s1) vs Y(s1) | user-specified (`N0.11`) |
+| $r_G^{22}$ | X(s2) vs Y(s2) | user-specified (`N0.22`) |
+| $r_G^{12}$ | X(s1) vs Y(s2) | 0 (cross-sample) |
+| $r_G^{21}$ | X(s2) vs Y(s1) | 0 (cross-sample) |
+| $r_G^X$    | X(s1) vs X(s2) | 0 (cross-sample) |
+| $r_G^Y$    | Y(s1) vs Y(s2) | 0 (cross-sample) |
 
-Example output:
+**Asymmetry test.** $\Delta = r_G^{12} - r_G^{21}$, tested under $H_0: \Delta = 0$.
 
-| parameter | estimate | se | p |
-|----------|----------|----|---|
-| $r_G^{11}$ | 0.32 | 0.05 | 2e-10 |
-| $r_G^{12}$ | 0.41 | 0.06 | 1e-8 |
-| $r_G^{21}$ | 0.18 | 0.05 | 5e-4 |
-| $r_G^{22}$ | 0.29 | 0.04 | 3e-12 |
+**Causal direction.** When asymmetry is significant ($P < 0.05$), direction is inferred by comparing the sign of $\Delta$ with the within-sample difference $r_G^{22} - r_G^{11}$:
+- Same sign → X → Y
+- Opposite signs → Y → X
 
-Definitions:
-
-- **$r_G^{11}$** : correlation between $b_{X1}$ and $b_{Y1}$
-- **$r_G^{22}$** : correlation between $b_{X2}$ and $b_{Y2}$
-- **$r_G^{12}$** : correlation between $b_{X1}$ and $b_{Y2}$
-- **$r_G^{21}$** : correlation between $b_{Y1}$ and $b_{X2}$
+$r_G^X$ and $r_G^Y$ measure genetic similarity of each trait across the two samples and serve as a cohort heterogeneity check.
 
 ---
 
-# Derived statistics
+## Input
 
-Additional statistics can be derived from the 2×2r structure.
+### GWAS summary statistics
 
-## Directional difference
+Four files are required, one per trait–sample combination. Each must contain:
 
-Directional asymmetry can be assessed by comparing the two cross-sample correlations:
+| Column | Description |
+|---|---|
+| `SNP` | rsID |
+| `A1` | effect allele |
+| `A2` | other allele |
+| `N` | sample size |
+| `Z` | Z-statistic (or `b` + `se`) |
 
-```
-Δ = r_G^{12} − r_G^{21}
-```
+Format is identical to standard `HDL.rg` input. See [Format of summary statistics](https://github.com/zhenin/HDL/wiki/Format-of-summary-statistics).
 
-If
+### LD reference panel
 
-```
-r_G^{12} ≈ r_G^{21}
-```
-
-the structure is symmetric.
-
-If
-
-```
-r_G^{12} ≠ r_G^{21}
-```
-
-the pattern suggests directional asymmetry in the genetic architecture.
+Same panel used for `HDL.rg`. The UKB-imputed panel (1,029,876 SNPs) is recommended when GWAS data cover most HapMap3 SNPs. See [Reference panels](https://github.com/zhenin/HDL/wiki/Reference-panels).
 
 ---
 
-## Sample similarity
+## Full usage
 
-Sample similarity for each trait can be evaluated as
-
+```bash
+Rscript HDL.2x2r.run.R \
+  LD.path=<path>           \   # required
+  output.file=<file>       \   # default: HDL.2x2r_BMI_Asthma6152_result.txt
+  Nref=335265              \   # LD reference sample size
+  N0.11=<n>                \   # sample overlap within s1 (default: min(N_X1, N_Y1))
+  N0.22=<n>                    # sample overlap within s2 (default: min(N_X2, N_Y2))
 ```
-r_G^{X} = corr(b_{X1}, b_{X2})
-r_G^{Y} = corr(b_{Y1}, b_{Y2})
+
+For your own data, load the four GWAS files in R and call `HDL.2x2r` directly:
+
+```r
+library(HDL)
+res <- HDL.2x2r(
+  gwasX1.df = gwasX1,  # trait X, sample 1
+  gwasY1.df = gwasY1,  # trait Y, sample 1
+  gwasX2.df = gwasX2,  # trait X, sample 2
+  gwasY2.df = gwasY2,  # trait Y, sample 2
+  LD.path   = "/path/to/UKB_imputed_SVD_eigen99_extraction",
+  N0.11     = 0,       # set to 0 if traits measured in non-overlapping individuals
+  N0.22     = 0
+)
+res$estimates.df
+res$asymmetry
+res$causal.direction
 ```
-
-These statistics measure the genetic similarity between the two samples for trait $X$ and trait $Y$, respectively.
-
-Large differences between $r_G^{X}$ and $r_G^{Y}$ may indicate heterogeneity between cohorts.
 
 ---
 
-# Interpretation of results
+## Notes
 
-Typical patterns include:
-
-### Symmetric pattern
-
-```
-r_G^{12} ≈ r_G^{21}
-```
-
-This pattern is consistent with shared pleiotropic genetic effects affecting both traits.
-
----
-
-### Asymmetric pattern
-
-```
-r_G^{12} ≠ r_G^{21}
-```
-
-This pattern may arise from directional genetic effects or asymmetric genetic architectures across samples.
-
----
-
-# Relationship to traditional genetic correlation
-
-Traditional genetic correlation estimates the correlation between two traits **within a single sample**.
-
-2×2r extends this framework by incorporating **two samples and two traits simultaneously**, producing a 2×2 correlation structure:
-
-```
-        b_{X2}   b_{Y2}
-b_{X1}  r_G^{11} r_G^{12}
-b_{Y1}  r_G^{21} r_G^{22}
-```
-
-This structure enables the detection of **asymmetries that are not observable in standard genetic correlation analysis**.
-
----
-
-# Example application
-
-Example use case:
-
-```
-UK Biobank sex-stratified GWAS
-```
-
-Traits:
-
-```
-BMI
-asthma
-```
-
-Using GWAS summary statistics from two cohorts (e.g., male and female samples), the 2×2r framework estimates
-
-```
-corr(b_{BMI,1}, b_{asthma,1})
-corr(b_{BMI,1}, b_{asthma,2})
-corr(b_{asthma,1}, b_{BMI,2})
-corr(b_{BMI,2}, b_{asthma,2})
-```
-
-allowing the detection of potential asymmetry in the genetic architecture between the two traits.
-
----
-
-# Visualization
-
-The results can be visualized as a **2×2 genetic correlation matrix**:
-
-```
-        b_{X2}     b_{Y2}
-b_{X1}  r_G^{11}   r_G^{12}
-b_{Y1}  r_G^{21}   r_G^{22}
-```
-
-Heatmaps or matrix plots can help visualize symmetric or asymmetric patterns across trait pairs.
-
----
-
-# Notes and recommendations
-
-### When to apply 2×2r
-
-2×2r analysis is most informative when
-
-- two traits have available GWAS summary statistics
-- the traits are measured in **two comparable cohorts** (e.g., sex-stratified GWAS or independent biobanks)
-- sample sizes are sufficiently large for stable genetic correlation estimation
-
----
-
-### Cohort similarity check
-
-Before interpreting asymmetric patterns, it is recommended to evaluate sample similarity:
-
-```
-r_G^{X}
-r_G^{Y}
-```
-
-If either value is very small, the two cohorts may have substantially different genetic architectures or QC pipelines.
-
----
-
-### Recommended practice
-
-- Use the same LD reference panel across all analyses
-- Ensure SNP alignment across the four GWAS summary statistics
-- Apply consistent quality control filters before running 2×2r
-
-These steps help ensure stable and interpretable estimates of the 2×2 genetic correlation structure.
+- Set `N0.11 = 0` and `N0.22 = 0` when X and Y are measured in **non-overlapping individuals** within each sample. The default (`NULL`) falls back to `min(N_X, N_Y)`, which is conservative for overlapping cohorts.
+- Check $r_G^X$ and $r_G^Y$ before interpreting asymmetry. Values substantially below 1 may indicate cohort heterogeneity rather than a causal signal.
+- Use the same LD reference panel and QC filters across all four GWAS inputs.
