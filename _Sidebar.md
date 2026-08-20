@@ -22,7 +22,7 @@
 
 ### [Two-by-two genetic correlation (2×2r) analysis](Two‐by‐two-genetic-correlation-(2×2r)-analysis)
 
-### [Two-by-two genetic correlation (2×2r) analysis](Stratified-heritability-enrichment)
+### [Stratified heritability enrichment analysis](Stratified-heritability-enrichment)
 
 ### [FAQ](FAQ)	
 
