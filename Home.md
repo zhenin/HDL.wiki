@@ -14,4 +14,4 @@ For local genetic correlation analysis, please refer to the section [HDL‐L for
 
 For region colocalization analysis, please refer to the section [HDL‐C for genetic colocalization inference](Example-of-HDL‐C-for-genetic-colocalization-inference).
 
-For stratified heritability enrichment analysis, please refer to the section [Stratified heritability enrichment analysis](Stratified-heritability-enrichment-analysis).
+For stratified heritability enrichment analysis, please refer to the section [HDL-S for stratified heritability enrichment analysis](Stratified-heritability-enrichment-analysis).
